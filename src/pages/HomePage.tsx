@@ -34,8 +34,8 @@ export default function HomePage() {
           videoSrc="https://videos.pexels.com/video-files/854534/854534-hd_1280_720_50fps.mp4"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-defocused-bookshelf-library_1203-9639.jpg",
-              imageAlt: "Abstract blur and defocused bookshelf in library"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg",
+              imageAlt: "Biblioteka klasike me rafte druri dhe dritë natyrale"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/lello-bookstore-with-wooden-staircase-historic-center-porto-portugal_181624-43885.jpg",
@@ -65,9 +65,8 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
-          imageSrc="https://img.b2bpic.net/free-photo/abstract-blur-defocused-library-book-store-shop-interior_1203-9330.jpg"
-          imageAlt="Abstract blur and defocused library and book store shop interior"
-          videoSrc="https://videos.pexels.com/video-files/6279705/6279705-hd_1280_720_24fps.mp4"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg"
+          imageAlt="Biblioteka klasike me rafte druri dhe dritë natyrale"
           curveText="Dashuria për leximin nis këtu"
           curveLabel="Rreth bibliotekës"
           playLabel="Luaj videon"
