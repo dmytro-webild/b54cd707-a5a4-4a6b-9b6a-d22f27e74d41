@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import GlassSurface from "@/components/ui/GlassSurface";
 
 type NavItem = { name: string; href: string };
 type Social = { label: string; href: string };
@@ -103,40 +104,64 @@ const NavbarCrossMenu = ({
 
   return (
     <>
-      <a
-        ref={logoRef}
-        href="#"
-        aria-label={brand}
-        data-nav-chrome
-        className={`fixed left-[var(--gutter)] top-[1.25rem] z-[80] flex h-[2.75rem] items-center transition-colors duration-500 ${open ? "text-background" : dark.logo ? "text-deep-foreground" : "text-foreground"}`}
-      >
-        <motion.div {...intro(0)} className="flex items-center">
-          {logoSrc ? (
-            <img src={logoSrc} alt={brand} decoding="async" className="h-[2rem] w-auto max-w-[8rem] object-contain" />
-          ) : (
-            <p aria-hidden={monogram ? undefined : true} className="text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)]">{glyph}</p>
-          )}
-        </motion.div>
-      </a>
-
-      <button
-        ref={menuRef}
-        type="button"
-        data-nav-chrome
-        aria-expanded={open}
-        aria-label={open ? closeText : menuText}
-        onClick={() => setOpen((value) => !value)}
-        className={`fixed right-[var(--gutter)] top-[1.25rem] z-[80] flex size-[2.75rem] items-center justify-center transition-colors duration-500 ${open ? "text-background" : dark.menu ? "text-deep-foreground" : "text-foreground"}`}
-      >
-        <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
-          <div
-            className={`relative size-[2rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
+      <header data-nav-chrome className="fixed top-3 sm:top-4 inset-x-0 z-[80] px-[var(--gutter)] pointer-events-none">
+        <GlassSurface
+          blur="0.85em"
+          className={`pointer-events-auto mx-auto w-full max-w-[var(--container)] h-[3.25rem] sm:h-[3.5rem] rounded-full px-4 sm:px-6 flex items-center justify-between border transition-all duration-500 ${
+            open ? "border-transparent bg-transparent shadow-none" : "border-white/30 shadow-2xl"
+          }`}
+        >
+          <a
+            ref={logoRef}
+            href="#"
+            aria-label={brand}
+            className={`flex items-center transition-colors duration-500 ${open ? "text-background" : dark.logo ? "text-deep-foreground" : "text-foreground hover:opacity-80"}`}
           >
-            <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
-            <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
-          </div>
-        </motion.div>
-      </button>
+            <motion.div {...intro(0)} className="flex items-center gap-2">
+              {logoSrc ? (
+                <img src={logoSrc} alt={brand} decoding="async" className="h-[2rem] w-auto max-w-[8rem] object-contain" />
+              ) : (
+                <p aria-hidden={monogram ? undefined : true} className="text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)]">{glyph}</p>
+              )}
+            </motion.div>
+          </a>
+
+          {!open && (
+            <nav aria-label="Quick Navigation" className="hidden md:flex items-center gap-6">
+              {navItems.map((item, i) => (
+                <a
+                  key={`${item.href}-${i}`}
+                  href={item.href}
+                  className="text-[length:var(--text-small)] font-mono uppercase tracking-wider text-foreground/85 transition-colors duration-200 hover:text-foreground"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+          )}
+
+          <button
+            ref={menuRef}
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? closeText : menuText}
+            onClick={() => setOpen((value) => !value)}
+            className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-500 ${
+              open ? "text-background" : dark.menu ? "text-deep-foreground" : "text-foreground hover:opacity-80"
+            }`}
+          >
+            <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">{open ? closeText : menuText}</span>
+            <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
+              <div
+                className={`relative size-[1.75rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
+              >
+                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
+                <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
+              </div>
+            </motion.div>
+          </button>
+        </GlassSurface>
+      </header>
 
       <AnimatePresence>
         {open && (

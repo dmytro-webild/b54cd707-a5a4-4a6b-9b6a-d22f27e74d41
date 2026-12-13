@@ -28,6 +28,7 @@ type HeroArchWordmarkProps = ArchHeroHeadProps & {
   items?: ArchImage[];
   featureImageSrc?: string;
   featureImageAlt?: string;
+  videoSrc?: string;
   introDelay?: number;
   handoff?: boolean;
   ariaLabel?: string;
@@ -258,6 +259,7 @@ const HeroArchWordmark = ({
   secondaryButton,
   brand,
   items = DEFAULT_ITEMS,
+  videoSrc,
   introDelay = 0,
   handoff = false,
   ariaLabel,
@@ -320,6 +322,19 @@ const HeroArchWordmark = ({
       className={`relative ${reduce ? "h-svh" : "-mb-[calc(100svh+clamp(8rem,22vw,20rem))] h-[calc(200svh+clamp(8rem,22vw,20rem))]"}`}
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden bg-background text-foreground">
+        {videoSrc && (
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              src={videoSrc}
+              className="size-full object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-b from-background/90 via-background/40 to-background" />
+          </div>
+        )}
         <motion.div style={headStyle} className="relative z-[1] flex flex-col items-center px-[var(--gutter)] pb-[clamp(7rem,17svh,10rem)] pt-[clamp(7rem,17svh,10rem)] text-center lg:pb-0 lg:pt-[clamp(5.5rem,13svh,9rem)]">
           <ArchHeroHead
             label={label}

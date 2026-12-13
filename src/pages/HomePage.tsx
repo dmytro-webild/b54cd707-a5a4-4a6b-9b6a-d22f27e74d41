@@ -31,46 +31,31 @@ export default function HomePage() {
             text: "Na Kontaktoni",
             href: "#contact-arch-window"
           }}
+          videoSrc="video://giant digital library reading hall bookshelves"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/school-materials-table_23-2147650779.jpg",
-              imageAlt: "notebook with school supplies"
+              imageSrc: "photo://giant digital library hall with endless bookshelves and warm lighting",
+              imageAlt: "Giant library hall with bookshelves"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/smart-teenage-woman-reading-book_23-2148204348.jpg",
-              imageAlt: "Smart teenage woman reading book"
+              imageSrc: "photo://grand historic library interior with books",
+              imageAlt: "Grand historic library interior"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/girl-looking-through-open-book-library_23-2147854069.jpg",
-              imageAlt: "Girl looking through open book in library "
+              imageSrc: "photo://modern digital school library with students",
+              imageAlt: "Modern digital school library"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/girl-sitting-table-with-notebooks_23-2147657356.jpg",
-              imageAlt: "Girl sitting at table with notebooks"
+              imageSrc: "photo://giant library reading room with high ceilings",
+              imageAlt: "Giant library reading room"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-reading-near-bookcase_23-2147844628.jpg",
-              imageAlt: "Pretty woman reading near bookcase"
+              imageSrc: "photo://impressive library architecture with wooden bookshelves",
+              imageAlt: "Impressive library architecture"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-with-closed-eyes-embracing-book_23-2147797460.jpg",
-              imageAlt: "Woman with closed eyes embracing book"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-girl-sitting-table-lamps_23-2147657275.jpg",
-              imageAlt: "Smiling girl sitting at table under lamps"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/joyful-male-teenager-reading-chair_23-2147864172.jpg",
-              imageAlt: "Joyful male teenager reading on chair"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/book-concept-with-space-middle_23-2147690486.jpg",
-              imageAlt: "Book concept with space in middle"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/stack-books-gray_23-2147767670.jpg",
-              imageAlt: "Stack of books on gray"
+              imageSrc: "photo://ancient and modern books stacked in giant library",
+              imageAlt: "Books in giant library"
             }
           ]}
           introDelay={1.5}
@@ -80,8 +65,9 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
-          imageSrc="https://img.b2bpic.net/free-photo/side-view-young-woman-turning-page-book_23-2147975172.jpg"
-          imageAlt="classic novel cover"
+          imageSrc="photo://giant digital library interior with endless bookshelves and warm lighting"
+          imageAlt="Giant digital library interior"
+          videoSrc="video://giant library reading room and bookshelves"
           curveText="Dashuria për leximin nis këtu"
           curveLabel="Rreth bibliotekës"
           playLabel="Luaj videon"
