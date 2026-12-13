@@ -34,7 +34,7 @@ export default function HomePage() {
           videoSrc="https://videos.pexels.com/video-files/854534/854534-hd_1280_720_50fps.mp4"
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg?_wi=1",
               imageAlt: "Biblioteka klasike me rafte druri dhe dritë natyrale"
             },
             {
@@ -65,7 +65,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg?_wi=2"
           imageAlt="Biblioteka klasike me rafte druri dhe dritë natyrale"
           curveText="Dashuria për leximin nis këtu"
           curveLabel="Rreth bibliotekës"
