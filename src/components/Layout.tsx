@@ -1,0 +1,106 @@
+import { Outlet } from "react-router-dom";
+import NavbarCrossMenu from "@/components/navbars/NavbarCrossMenu";
+import FooterNewsletterReveal from "@/components/sections/footer/FooterNewsletterReveal";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="default" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarCrossMenu
+          brand="Biblioteka Abdyl Bajraktari"
+          navItems={[
+            {
+              name: "Kreu",
+              href: "#hero"
+            },
+            {
+              name: "Rreth Nesh",
+              href: "#about"
+            },
+            {
+              name: "Katalogu i Librave",
+              href: "#gallery"
+            },
+            {
+              name: "Pyetje të Shpeshta",
+              href: "#faq"
+            },
+            {
+              name: "Na Kontaktoni",
+              href: "#contact-arch-window"
+            }
+          ]}
+          contactLabel="info@abdylbajraktari.edu.al"
+          contactHref="mailto:info@abdylbajraktari.edu.al"
+          socials={[
+            {
+              label: "Facebook",
+              href: "#"
+            },
+            {
+              label: "Instagram",
+              href: "#"
+            },
+            {
+              label: "Kodi QR",
+              href: "#contact-arch-window"
+            }
+          ]}
+          introDelay={1.2}
+        />
+      </header>
+      <main className="flex-grow" data-button="pill" data-card="default" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-card pt-[clamp(4rem,9svh,6rem)]">
+        <FooterNewsletterReveal
+          brand="Biblioteka Abdyl Bajraktari"
+          socials={[
+            {
+              text: "FB",
+              href: "#"
+            },
+            {
+              text: "IG",
+              href: "#"
+            },
+            {
+              text: "YT",
+              href: "#"
+            }
+          ]}
+          message="Keni pyetje apo sugjerime për librat tanë digjitalë?"
+          messageMuted="Na shkruani për çdo kërkesë apo rekomandim titulli të ri."
+          email="biblioteka@abdylbajraktari.edu.al"
+          newsletterTitle="Njoftohuni për librat e rinj"
+          newsletterDescription="Pranoni njoftime mujore për titujt e rinj plotësuar në bibliotekën tonë digjitale."
+          submitText="Abonohu"
+          links={[
+            {
+              text: "Rreth Nesh",
+              href: "#about"
+            },
+            {
+              text: "Librat",
+              href: "#gallery"
+            },
+            {
+              text: "Pyetjet",
+              href: "#faq"
+            },
+            {
+              text: "Kontakti",
+              href: "#contact-arch-window"
+            }
+          ]}
+          copyright="© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara."
+          namePlaceholder="Emri juaj"
+          emailPlaceholder="Adresa email"
+          successText="Faleminderit, u abonuat me sukses!"
+          sendingText="Duke u dërguar..."
+          errorText="Diçka shkoi gabim, ju lutemi provoni përsëri."
+        />
+      </footer>
+    </div>
+  );
+}
