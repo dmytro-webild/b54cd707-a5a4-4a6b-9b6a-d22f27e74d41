@@ -31,7 +31,7 @@ export default function HomePage() {
             text: "Na Kontaktoni",
             href: "#contact-arch-window"
           }}
-          videoSrc="video://giant digital library reading hall bookshelves"
+          videoSrc="https://videos.pexels.com/video-files/854534/854534-hd_1280_720_50fps.mp4"
           items={[
             {
               imageSrc: "photo://giant digital library hall with endless bookshelves and warm lighting",
@@ -67,7 +67,7 @@ export default function HomePage() {
           title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
           imageSrc="photo://giant digital library interior with endless bookshelves and warm lighting"
           imageAlt="Giant digital library interior"
-          videoSrc="video://giant library reading room and bookshelves"
+          videoSrc="https://videos.pexels.com/video-files/6279705/6279705-hd_1280_720_24fps.mp4"
           curveText="Dashuria për leximin nis këtu"
           curveLabel="Rreth bibliotekës"
           playLabel="Luaj videon"
