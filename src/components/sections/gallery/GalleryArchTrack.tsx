@@ -1,4 +1,4 @@
-import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
+import SpatialCardSlider, { type SpatialCardItem } from "@/components/showcase/SpatialCardSlider";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -24,43 +24,43 @@ const DEFAULT_ITEMS: Project[] = [
   {
     title: "Klasikët Shqiptarë",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/flat-lay-blank-notepad-light-green-background_23-2148224214.jpg",
-    imageAlt: "Flat lay blank notepad on light green background",
+    imageSrc: "https://img.b2bpic.net/free-photo/white-page-notebook-spiral-notepad-ampersand-symbol-pencil-dual-background_23-2147907139.jpg",
+    imageAlt: "notebook and pencil on desk",
     href: "#gallery",
   },
   {
     title: "Letërsi për Fëmijë",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-woman-hand-holding-clay-table_23-2148193693.jpg",
-    imageAlt: "Elevated view of woman hand holding clay on table",
+    imageSrc: "https://img.b2bpic.net/free-photo/kids-playing-with-play-dough_23-2149572102.jpg",
+    imageAlt: "Kids playing with play dough",
     href: "#gallery",
   },
   {
     title: "Shkencë & Digjital",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/blank-notepad-yellow-background-work-creativity-concept_169016-27213.jpg",
-    imageAlt: "Blank notepad on yellow background work and creativity concept",
+    imageSrc: "https://img.b2bpic.net/free-photo/science-elements-lab-with-empty-notepad_23-2148697226.jpg",
+    imageAlt: "Science elements in lab with empty notepad",
     href: "#gallery",
   },
   {
     title: "Letërsi Botërore",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/orange-juice-with-fruit-slices-spices-white-table_114579-26349.jpg",
-    imageAlt: "Orange juice with fruit slices and spices on white table.",
+    imageSrc: "https://img.b2bpic.net/free-photo/book-drink-near-scarf-leaves_23-2147885972.jpg",
+    imageAlt: "Book and drink near scarf and leaves",
     href: "#gallery",
   },
   {
     title: "Poezi dhe Art",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/flower-composition-notebook_23-2147759275.jpg",
-    imageAlt: "Flower composition on notebook",
+    imageSrc: "https://img.b2bpic.net/free-photo/top-view-flower-press-with-book_23-2150443470.jpg",
+    imageAlt: "Top view flower press with book",
     href: "#gallery",
   },
   {
     title: "Biografi & Histori",
     date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/book-concept-with-space-middle_23-2147690486.jpg",
-    imageAlt: "Book concept with space in middle",
+    imageSrc: "https://img.b2bpic.net/free-photo/two-stacks-books-put-ground_23-2147663500.jpg",
+    imageAlt: "Two stacks of books put on ground",
     href: "#gallery",
   },
 ];
@@ -72,11 +72,11 @@ const GalleryArchTrack = ({
   ariaLabel,
   className,
 }: GalleryArchTrackProps) => {
-  const carouselItems: LiquidGlassItem[] = items.map((item) => ({
-    image: item.imageSrc,
+  const sliderItems: SpatialCardItem[] = items.map((item) => ({
+    imageSrc: item.imageSrc,
+    imageAlt: item.imageAlt ?? item.title,
     title: item.title,
-    subtitle: item.date,
-    alt: item.imageAlt ?? item.title,
+    description: item.date,
     href: item.href,
   }));
 
@@ -84,10 +84,10 @@ const GalleryArchTrack = ({
     <section
       data-scene
       aria-label={ariaLabel ?? title}
-      className={cn("relative bg-background text-foreground py-[var(--section-space)]", className)}
+      className={cn("relative bg-background text-foreground py-[var(--section-space)] overflow-hidden", className)}
     >
-      <div className="w-[min(100vw-2*var(--gutter),var(--max-w))] mx-auto">
-        <div className="mb-[clamp(1.5rem,3vw,3rem)] flex flex-col-reverse items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+      <div className="w-[var(--container)] mx-auto">
+        <div className="mb-[clamp(2rem,4vw,3.5rem)] flex flex-col-reverse items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <h2 className="text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
             {title}
           </h2>
@@ -98,7 +98,12 @@ const GalleryArchTrack = ({
           )}
         </div>
 
-        <LiquidGlassCarousel items={carouselItems} />
+        <SpatialCardSlider
+          items={sliderItems}
+          prevLabel="Mëparshme"
+          nextLabel="Tjetra"
+          ariaLabel={title}
+        />
       </div>
     </section>
   );
