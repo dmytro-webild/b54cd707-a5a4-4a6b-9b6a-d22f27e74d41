@@ -4,6 +4,7 @@ import { useCoverNext } from "@/components/kit/sectionNeighbour";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import WordSwapHeadline from "@/components/animation/WordSwapHeadline";
 import { MotionMedia } from "@/components/kit/Media";
+import ScrollPacedVideo from "@/components/animation/ScrollPacedVideo";
 
 type ArchImage = { imageSrc: string; imageAlt?: string };
 type Geo = { w: number; gap: number };
@@ -291,6 +292,7 @@ const HeroArchWordmark = ({
   const x = useMotionValue(0);
   const startAt = (handoff ? Math.max(introDelay - HANDOFF_LEAD, 0) : introDelay + (animateIn ? 1.4 : 0)) * 1000;
   const coverAt = useRef(Infinity);
+
   useEffect(() => {
     const measure = () => {
       const el = ref.current;
@@ -300,6 +302,7 @@ const HeroArchWordmark = ({
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
+
   useAnimationFrame((t, delta) => {
     if (reduce || t < startAt || window.scrollY >= coverAt.current) return;
     const pitch = geoRef.current.w + geoRef.current.gap;
@@ -319,22 +322,14 @@ const HeroArchWordmark = ({
     <section
       ref={ref}
       aria-label={ariaLabel || "Hero section"}
-      className={`relative ${reduce ? "h-svh" : "-mb-[calc(100svh+clamp(8rem,22vw,20rem))] h-[calc(200svh+clamp(8rem,22vw,20rem))]"}`}
     >
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden bg-background text-foreground">
-        {videoSrc && (
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              src={videoSrc}
-              className="size-full object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-b from-background/90 via-background/40 to-background" />
-          </div>
-        )}
+      <ScrollPacedVideo
+        videoSrc={videoSrc}
+        scrollLength={reduce ? "100svh" : "200vh"}
+        className="flex flex-col bg-background text-foreground"
+      >
+        <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-b from-background/90 via-background/50 to-background opacity-80" />
+
         <motion.div style={headStyle} className="relative z-[1] flex flex-col items-center px-[var(--gutter)] pb-[clamp(7rem,17svh,10rem)] pt-[clamp(7rem,17svh,10rem)] text-center lg:pb-0 lg:pt-[clamp(5.5rem,13svh,9rem)]">
           <ArchHeroHead
             label={label}
@@ -372,7 +367,7 @@ const HeroArchWordmark = ({
         </motion.div>
 
         {live && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 z-[3] bg-black" />}
-      </div>
+      </ScrollPacedVideo>
     </section>
   );
 };
