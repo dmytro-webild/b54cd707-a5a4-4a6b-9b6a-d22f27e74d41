@@ -128,18 +128,18 @@ export default function HomePage() {
 
       <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
         <MetricsArchBars
-          title="Leximi në Numra"
-          label="Ndikimi Ynë"
+          title="Fillim i Ri me Synime të Mëdha"
+          label="Statistikat Tona"
           items={[
+            {
+              value: 0,
+              suffix: "",
+              label: "Lexues deri tani (Fillim i ri)"
+            },
             {
               value: 1200,
               suffix: "+",
               label: "Libra digjitalë në fond"
-            },
-            {
-              value: 500,
-              suffix: "+",
-              label: "Lexues aktivë nxënës"
             },
             {
               value: 50,

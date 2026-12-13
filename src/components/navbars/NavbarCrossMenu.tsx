@@ -117,9 +117,12 @@ const NavbarCrossMenu = ({
             aria-label={brand}
             className={`flex items-center transition-colors duration-500 ${open ? "text-background" : dark.logo ? "text-deep-foreground" : "text-foreground hover:opacity-80"}`}
           >
-            <motion.div {...intro(0)} className="flex items-center gap-2">
+            <motion.div {...intro(0)} className="flex items-center gap-2.5">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand} decoding="async" className="h-[2rem] w-auto max-w-[8rem] object-contain" />
+                <>
+                  <img src={logoSrc} alt={brand} decoding="async" className="h-[2.25rem] w-auto max-w-[8rem] object-contain rounded-full bg-white/90 p-0.5 shadow-xs" />
+                  <span className="font-heading text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)] text-foreground">{brand}</span>
+                </>
               ) : (
                 <p aria-hidden={monogram ? undefined : true} className="text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)]">{glyph}</p>
               )}

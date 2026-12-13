@@ -75,7 +75,10 @@ const FooterNewsletterReveal = ({
       <div className="mx-auto flex w-[var(--container)] flex-col pt-[clamp(2rem,4vw,3rem)]">
         <div className="flex items-start justify-between gap-6">
           {logoSrc ? (
-            <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-10 w-auto" />
+            <div className="flex items-center gap-3">
+              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-10 w-auto rounded-full bg-white/90 p-0.5 shadow-xs" />
+              <p className="text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
+            </div>
           ) : (
             <p className="text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
           )}

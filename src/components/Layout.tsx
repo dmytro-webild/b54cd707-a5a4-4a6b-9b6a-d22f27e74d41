@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarCrossMenu
           brand="Biblioteka Abdyl Bajraktari"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204581338-7eoh7odq.jpg"
           navItems={[
             {
               name: "Kreu",
@@ -55,6 +56,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-card pt-[clamp(4rem,9svh,6rem)]">
         <FooterNewsletterReveal
           brand="Biblioteka Abdyl Bajraktari"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204581338-7eoh7odq.jpg"
           socials={[
             {
               text: "FB",
