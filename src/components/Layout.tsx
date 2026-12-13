@@ -75,8 +75,8 @@ export default function Layout() {
           messageMuted="Na shkruani për çdo kërkesë apo rekomandim titulli të ri."
           email="biblioteka@abdylbajraktari.edu.al"
           newsletterTitle="Njoftohuni për librat e rinj"
-          newsletterDescription="Pranoni njoftime mujore për titujt e rinj plotësuar në bibliotekën tonë digjitale."
-          submitText="Abonohu"
+          newsletterDescription="Pranoni njoftime dritare për titujt më të rinj falas që shtohen në bibliotekën tonë."
+          submitText="Njoftohu"
           links={[
             {
               text: "Rreth Nesh",
@@ -98,7 +98,7 @@ export default function Layout() {
           copyright="© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara."
           namePlaceholder="Emri juaj"
           emailPlaceholder="Adresa email"
-          successText="Faleminderit, u abonuat me sukses!"
+          successText="Faleminderit, u regjistruat për njoftime!"
           sendingText="Duke u dërguar..."
           errorText="Diçka shkoi gabim, ju lutemi provoni përsëri."
         />

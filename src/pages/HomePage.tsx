@@ -11,12 +11,14 @@ export default function HomePage() {
   return (
     <>
       <LoaderArchRise
-        label="Biblioteka Digjitale • Abdyl Bajraktari"
+        label="Biblioteka Digjitale • Pa Abonim • Falas për të Gjithë"
       />
 
       <div id="hero" data-webild-section="HeroArchWordmark" data-webild-section-id="HeroArchWordmark-1" data-section="hero" data-scene>
         <HeroArchWordmark
+          label="LEXIM I LIRË & FALAS • PA ABONIM"
           title="Zbuloni libra digjitalë për të gjithë"
+          description="Çdokush mund të lexojë të gjithë librat tanë digjitalë lirisht dhe pa pagesë, pa pasur nevojë për asnjë abonim apo regjistrim."
           rotatingWords={[
             "libra",
             "dije",
@@ -24,12 +26,12 @@ export default function HomePage() {
           ]}
           rotateIn="middle"
           primaryButton={{
-            text: "Hulumto Librat",
+            text: "Lexo Librat Tani",
             href: "#gallery"
           }}
           secondaryButton={{
-            text: "Na Kontaktoni",
-            href: "#contact-arch-window"
+            text: "Pyetje & Informacione",
+            href: "#faq"
           }}
           videoSrc="https://videos.pexels.com/video-files/854534/854534-hd_1280_720_50fps.mp4"
           items={[
@@ -64,11 +66,11 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
+          title="Biblioteka Digjitale Abdyl Bajraktari ofron akses të plotë dhe të lirë në çdo libër — pa asnjë kusht apo abonim."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg?_wi=2"
           imageAlt="Biblioteka klasike me rafte druri dhe dritë natyrale"
-          curveText="Dashuria për leximin nis këtu"
-          curveLabel="Rreth bibliotekës"
+          curveText="Lexim falas për të gjithë pa abonim"
+          curveLabel="Qasje e Lirë"
           playLabel="Luaj videon"
           pauseLabel="Pusho videon"
         />
@@ -76,47 +78,47 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryArchTrack" data-webild-section-id="GalleryArchTrack-1" data-section="gallery" data-scene data-gallery>
         <GalleryArchTrack
-          title="Librat Tanë Digjitalë"
-          label="( 2026 )"
+          title="Librat Tanë Digjitalë (Pa Abonim)"
+          label="( LEXIM I LIRË )"
           items={[
             {
               title: "Klasikët Shqiptarë",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/white-page-notebook-spiral-notepad-ampersand-symbol-pencil-dual-background_23-2147907139.jpg",
               imageAlt: "notebook and pencil on desk",
               href: "#gallery"
             },
             {
               title: "Letërsi për Fëmijë",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/kids-playing-with-play-dough_23-2149572102.jpg",
               imageAlt: "Kids playing with play dough",
               href: "#gallery"
             },
             {
               title: "Shkencë & Digjital",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/science-elements-lab-with-empty-notepad_23-2148697226.jpg",
               imageAlt: "Science elements in lab with empty notepad",
               href: "#gallery"
             },
             {
               title: "Letërsi Botërore",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/book-drink-near-scarf-leaves_23-2147885972.jpg",
               imageAlt: "Book and drink near scarf and leaves",
               href: "#gallery"
             },
             {
               title: "Poezi dhe Art",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/top-view-flower-press-with-book_23-2150443470.jpg",
               imageAlt: "Top view flower press with book",
               href: "#gallery"
             },
             {
               title: "Biografi & Histori",
-              date: "_2026",
+              date: "Lexim i Lirë • Pa Abonim",
               imageSrc: "https://img.b2bpic.net/free-photo/two-stacks-books-put-ground_23-2147663500.jpg",
               imageAlt: "Two stacks of books put on ground",
               href: "#gallery"
@@ -138,12 +140,12 @@ export default function HomePage() {
             {
               value: 1200,
               suffix: "+",
-              label: "Libra digjitalë në fond"
+              label: "Libra digjitalë falas në fond"
             },
             {
               value: 50,
               suffix: "+",
-              label: "Zhanre të ndryshme letrare"
+              label: "Zhanre të hapura për çdokënd"
             }
           ]}
         />
@@ -154,25 +156,25 @@ export default function HomePage() {
           label="Dëshmitë"
           items={[
             {
-              quote: "Platforma digjitale me lehtëson leximin e romaneve të letërsisë shqipe nga shtëpia apo gjatë udhëtimeve.",
+              quote: "Platforma digjitale me lehtëson leximin e romaneve të letërsisë shqipe nga shtëpia apo gjatë udhëtimeve, pa pasur nevojë për abonim.",
               name: "Klea Hysa",
               role: "Nxënëse, Klasa 9-A",
               imageSrc: "https://img.b2bpic.net/free-photo/smiling-beautiful-girl-lying-grass-with-book_1262-6244.jpg"
             },
             {
-              quote: "Qasja e menjëhershme te librat shkencorë dhe enciklopeditë më ndihmoi shumë me detyrat e shkollës.",
+              quote: "Qasja e menjëhershme dhe e lirë te librat shkencorë më ndihmoi shumë me detyrat e shkollës pa asnjë pengesë.",
               name: "Klajdi Leka",
               role: "Nxënës, Klasa 8-B",
               imageSrc: "https://img.b2bpic.net/free-photo/boy-with-book-looking-camera_23-2148469959.jpg"
             },
             {
-              quote: "Librat për fëmijë dhe me ilustrime janë shumë të lehtë për t'u shfletuar në këtë bibliotekë.",
+              quote: "Librat për fëmijë janë shumë të lehtë për t'u shfletuar dhe absolutisht falas për çdokënd.",
               name: "Rina Basha",
               role: "Nxënëse, Klasa 7-C",
               imageSrc: "https://img.b2bpic.net/free-photo/smart-attractive-redhead-girl-teenage-student-studying-library-hall-reading-book_197531-22956.jpg"
             },
             {
-              quote: "Është e mrekullueshme që kemi qindra tituj shqip dhe të huaj të gjithë në një vend.",
+              quote: "Është e mrekullueshme që kemi qindra tituj shqip dhe të huaj të gjithë të hapur pa asnjë pagesë.",
               name: "Dritan Dervishi",
               role: "Nxënës, Klasa 9-B",
               imageSrc: "https://img.b2bpic.net/free-photo/man-studying-sitting-bench-outdoors_23-2147850671.jpg"
@@ -184,31 +186,31 @@ export default function HomePage() {
       <div id="faq" data-webild-section="FaqBlurAccordion" data-webild-section-id="FaqBlurAccordion-1" data-section="faq">
         <FaqBlurAccordion
           title="Pyetje të shpeshta"
-          description="Gjeni përgjigjet për qasjen në librat digjitalë, kodin QR dhe shërbimet e bibliotekës sonë."
+          description="Gjeni përgjigjet për leximin e lirë, qasjen e menjëhershme pa abonim dhe shërbimet e bibliotekës sonë."
           items={[
             {
-              title: "Si mund të qasem në libra?",
-              description: "Mjafton të zgjidhni librin e dëshiruar dhe ai do të hapet menjëherë në shfletuesin tuaj pa pasur nevojë për shkarkim."
+              title: "A duhet të abonohem apo regjistrohem për të lexuar?",
+              description: "Jo, absolutisht! Të gjithë librat tanë digjitalë mund të lexohen nga çdokush lirisht, pa pasur nevojë për asnjë abonim, regjistrim apo pagesë."
             },
             {
-              title: "A ka ndonjë kosto për leximin?",
-              description: "Jo, të gjitha shërbimet e bibliotekës digjitale janë tërësisht falas për të gjithë nxënësit e shkollës Abdyl Bajraktari."
+              title: "Si mund të qasem në libra?",
+              description: "Mjafton të zgjidhni titullin që dëshironi te katalogu dhe ai hapet menjëherë për lexim falas në shfletuesin tuaj."
+            },
+            {
+              title: "A ka ndonjë kosto apo tarifë fshehur?",
+              description: "Jo, të gjitha shërbimet dhe librat e bibliotekës digjitale janë 100% falas për të gjithë nxënësit dhe lexuesit."
             },
             {
               title: "Ku ndodhet kodi QR?",
-              description: "Kodi QR gjendet në fund të faqes sonë për verifikim të shpejtë dhe qasje direkte nga telefoni juaj."
+              description: "Kodi QR gjendet në faqen tonë për verifikim të shpejtë dhe qasje direkte me telefon nga çdo vend."
             },
             {
-              title: "A mund të lexoj jashtë shkollës?",
-              description: "Po, platforma është e aksesueshme gjatë gjithë kohës nga çdo vend me lidhje interneti."
+              title: "A mund të lexoj nga çdo pajisje?",
+              description: "Po, platforma është e hapur për çdokënd, 24/7, në telefon, tabletë apo kompjuter pa kufizime."
             },
             {
               title: "Çfarë zhanresh janë të disponueshme?",
-              description: "Ofrojmë mbi 50 zhanre të ndryshme, duke përfshirë letërsi shqipe, letërsi të huaj, libra për fëmijë, adoleshentë dhe shkencë."
-            },
-            {
-              title: "A punon faqja në telefon dhe tabletë?",
-              description: "Po, ndërfaqja është e optimizuar për lexim të lehtë në të gjitha pajisjet celulare dhe kompjuterët."
+              description: "Ofrojmë mbi 50 zhanre të ndryshme letrare, nga klasikët shqiptarë, letërsia botërore, librat për fëmijë deri te shkenca."
             },
             {
               title: "Si mund të kërkoj një titull specifik?",
@@ -221,7 +223,7 @@ export default function HomePage() {
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
           title="Na Kontaktoni për Çdo Pyetje"
-          description="Keni pyetje apo sugjerime për librat e rinj në bibliotekën tonë digjitale? Dërgoni një kërkesë dhe ne do t'ju përgjigjemi."
+          description="Keni pyetje apo sugjerime për librat e rinj falas në bibliotekën tonë digjitale? Dërgoni një mesazh dhe ne do t'ju përgjigjemi."
           projectTypes={[
             "Letërsi Shqipe",
             "Letërsi e Huaj",

@@ -164,7 +164,7 @@ type ArchHeroHeadOwnProps = ArchHeroHeadProps & { rise: Rise; delay: number; sta
 
 const swapList = (first: string, extra: string[]) => [first, ...extra.filter((w) => w && w !== first)];
 
-export const ArchHeroHead = ({ label, title, rotatingWords, rotateIn = "title", primaryButton, secondaryButton, brand, rise, delay, startAt, reduce }: ArchHeroHeadOwnProps) => {
+export const ArchHeroHead = ({ label, title, description, rotatingWords, rotateIn = "title", primaryButton, secondaryButton, brand, rise, delay, startAt, reduce }: ArchHeroHeadOwnProps) => {
   const raw = title || brand || "Work people remember";
   const heading = raw.replace(/\s+/g, " ").trim();
   const words = reduce ? [] : (rotatingWords?.filter(Boolean) ?? []);
@@ -233,6 +233,11 @@ export const ArchHeroHead = ({ label, title, rotatingWords, rotateIn = "title", 
           )}
         </motion.h1>
       </div>
+      {description && (
+        <motion.p {...rise(delay + 0.15)} className="mt-[clamp(1rem,2.5svh,1.5rem)] max-w-[42ch] text-balance text-center text-[length:var(--text-body)] text-muted-foreground">
+          {description}
+        </motion.p>
+      )}
       {(primaryButton || secondaryButton) && (
         <motion.div {...rise(delay + 0.2)} className="mt-[clamp(1.25rem,3svh,2rem)] flex flex-wrap items-center justify-center gap-[0.6rem]">
           {primaryButton && (
@@ -254,6 +259,7 @@ export const ArchHeroHead = ({ label, title, rotatingWords, rotateIn = "title", 
 const HeroArchWordmark = ({
   label,
   title,
+  description,
   rotatingWords,
   rotateIn,
   primaryButton,
@@ -334,6 +340,7 @@ const HeroArchWordmark = ({
           <ArchHeroHead
             label={label}
             title={title}
+            description={description}
             rotatingWords={rotatingWords}
             rotateIn={rotateIn}
             primaryButton={primaryButton}
