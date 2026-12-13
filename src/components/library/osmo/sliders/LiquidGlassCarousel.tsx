@@ -22,10 +22,10 @@ export interface LiquidGlassCarouselProps {
 }
 
 const defaultItems: LiquidGlassItem[] = [
-  { image: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Northbound", subtitle: "Fjord Route Field Guide" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Field Notes", subtitle: "Moving Weather Study" },
-  { image: "https://images.pexels.com/photos/35899861/pexels-photo-35899861.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Granite", subtitle: "Vertical Face Record" },
-  { image: "https://images.pexels.com/photos/6684785/pexels-photo-6684785.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Long Road", subtitle: "Horizon Line Journal" },
+  { image: "https://img.b2bpic.net/free-photo/laptop-notebook-writing-from-view-wooden-background_482257-34851.jpg", title: "Northbound", subtitle: "Fjord Route Field Guide" },
+  { image: "https://img.b2bpic.net/free-photo/top-view-notebook-pencil_179666-47187.jpg", title: "Field Notes", subtitle: "Moving Weather Study" },
+  { image: "https://img.b2bpic.net/free-photo/road-autumnal-forest_1161-200.jpg", title: "Granite", subtitle: "Vertical Face Record" },
+  { image: "https://img.b2bpic.net/free-photo/sunset-mountain-range-beauty-nature-generative-ai_188544-45987.jpg", title: "Long Road", subtitle: "Horizon Line Journal" },
 ];
 
 const vertexShader = `
