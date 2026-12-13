@@ -34,28 +34,28 @@ export default function HomePage() {
           videoSrc="https://videos.pexels.com/video-files/854534/854534-hd_1280_720_50fps.mp4"
           items={[
             {
-              imageSrc: "photo://giant digital library hall with endless bookshelves and warm lighting",
-              imageAlt: "Giant library hall with bookshelves"
+              imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-defocused-bookshelf-library_1203-9639.jpg",
+              imageAlt: "Abstract blur and defocused bookshelf in library"
             },
             {
-              imageSrc: "photo://grand historic library interior with books",
-              imageAlt: "Grand historic library interior"
+              imageSrc: "https://img.b2bpic.net/free-photo/lello-bookstore-with-wooden-staircase-historic-center-porto-portugal_181624-43885.jpg",
+              imageAlt: "Lello Bookstore with a wooden staircase in the historic center of Porto, Portugal"
             },
             {
-              imageSrc: "photo://modern digital school library with students",
-              imageAlt: "Modern digital school library"
+              imageSrc: "https://img.b2bpic.net/free-photo/student-makes-exam-preparations-university-library-with-classmates_482257-126325.jpg",
+              imageAlt: "Student makes exam preparations at the university library with classmates"
             },
             {
-              imageSrc: "photo://giant library reading room with high ceilings",
-              imageAlt: "Giant library reading room"
+              imageSrc: "https://img.b2bpic.net/free-photo/interior-details-inside-church-lamps-stainedglass-windows_169016-21735.jpg",
+              imageAlt: "Interior details inside the church lamps and stainedglass windows"
             },
             {
-              imageSrc: "photo://impressive library architecture with wooden bookshelves",
-              imageAlt: "Impressive library architecture"
+              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bookshelf-minimalist-living-space_23-2151972921.jpg",
+              imageAlt: "Stylish bookshelf and minimalist living space"
             },
             {
-              imageSrc: "photo://ancient and modern books stacked in giant library",
-              imageAlt: "Books in giant library"
+              imageSrc: "https://img.b2bpic.net/free-photo/pile-old-books-with-vintage-style_23-2147852289.jpg",
+              imageAlt: "Pile of old books with vintage style"
             }
           ]}
           introDelay={1.5}
@@ -65,8 +65,8 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Biblioteka® Abdyl Bajraktari ofron akses të barabartë në dije dhe lexim për çdo nxënës."
-          imageSrc="photo://giant digital library interior with endless bookshelves and warm lighting"
-          imageAlt="Giant digital library interior"
+          imageSrc="https://img.b2bpic.net/free-photo/abstract-blur-defocused-library-book-store-shop-interior_1203-9330.jpg"
+          imageAlt="Abstract blur and defocused library and book store shop interior"
           videoSrc="https://videos.pexels.com/video-files/6279705/6279705-hd_1280_720_24fps.mp4"
           curveText="Dashuria për leximin nis këtu"
           curveLabel="Rreth bibliotekës"
