@@ -67,10 +67,10 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Biblioteka Digjitale Abdyl Bajraktari ofron akses të plotë dhe të lirë në çdo libër — pa asnjë kusht apo abonim."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204949929-dvcqzzwc.jpg?_wi=2"
-          imageAlt="Biblioteka klasike me rafte druri dhe dritë natyrale"
-          curveText="Lexim falas për të gjithë pa abonim"
-          curveLabel="Qasje e Lirë"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
+          imageAlt="Bibliotekë e madhe me rafte druri, shkallë dhe dritë natyrale"
+          curveText="Hyni në bibliotekën e madhe digjitale"
+          curveLabel="Qasje e Lirë në Librari"
           playLabel="Luaj videon"
           pauseLabel="Pusho videon"
         />
@@ -79,7 +79,8 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryArchTrack" data-webild-section-id="GalleryArchTrack-1" data-section="gallery" data-scene data-gallery>
         <GalleryArchTrack
           title="Librat Tanë Digjitalë (Pa Abonim)"
-          label="( LEXIM I LIRË )"
+          label="( HYNI NË BIBLIOTEKË )"
+          bgImage="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
           items={[
             {
               title: "Klasikët Shqiptarë",

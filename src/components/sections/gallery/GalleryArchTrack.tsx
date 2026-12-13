@@ -15,6 +15,7 @@ export type Project = {
 export type GalleryArchTrackProps = {
   title?: string;
   label?: string;
+  bgImage?: string;
   items?: Project[];
   ariaLabel?: string;
   className?: string;
@@ -68,6 +69,7 @@ const DEFAULT_ITEMS: Project[] = [
 const GalleryArchTrack = ({
   title = "Librat Tanë Digjitalë",
   label = "( 2026 )",
+  bgImage,
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
@@ -86,7 +88,17 @@ const GalleryArchTrack = ({
       aria-label={ariaLabel ?? title}
       className={cn("relative bg-background text-foreground py-[var(--section-space)] overflow-hidden", className)}
     >
-      <div className="w-[var(--container)] mx-auto">
+      {bgImage && (
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <img
+            src={bgImage}
+            alt="Bibliotekë e madhe"
+            className="h-full w-full object-cover object-center scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2b1b17]/90 via-[#2b1b17]/75 to-[#2b1b17]/95 backdrop-blur-[2px]" />
+        </div>
+      )}
+      <div className="relative z-10 w-[var(--container)] mx-auto">
         <div className="mb-[clamp(2rem,4vw,3.5rem)] flex flex-col-reverse items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <h2 className="text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
             {title}
