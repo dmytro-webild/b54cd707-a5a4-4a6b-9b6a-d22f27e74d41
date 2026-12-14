@@ -85,43 +85,43 @@ export default function HomePage() {
             {
               title: "Klasikët Shqiptarë",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://classic albanian vintage book cover on wooden library desk",
-              imageAlt: "Klasikët Shqiptarë - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-beautiful-rpg-still-life-items_23-2149282431.jpg",
+              imageAlt: "Top view on beautiful rpg still life items",
               href: "#gallery"
             },
             {
               title: "Letërsi për Fëmijë",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://children illustrated fairytale book cover",
-              imageAlt: "Letërsi për Fëmijë - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/floral-spring-illustration_23-2151950264.jpg",
+              imageAlt: "Floral spring illustration",
               href: "#gallery"
             },
             {
               title: "Shkencë & Digjital",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://modern science technology book cover",
-              imageAlt: "Shkencë & Digjital - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/kids-chemistry-laboratory-cartoon-illustration_23-2151403010.jpg",
+              imageAlt: "Kids chemistry laboratory cartoon illustration",
               href: "#gallery"
             },
             {
               title: "Letërsi Botërore",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://world literature novel book cover with vintage pages",
-              imageAlt: "Letërsi Botërore - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/compass-feather-book-maps_23-2147793501.jpg",
+              imageAlt: "Compass and feather on book and maps",
               href: "#gallery"
             },
             {
               title: "Poezi dhe Art",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://poetry and art vintage book with flowers",
-              imageAlt: "Poezi dhe Art - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-pressed-flowers_23-2150306314.jpg",
+              imageAlt: "Top view of pressed flowers",
               href: "#gallery"
             },
             {
               title: "Biografi & Histori",
               date: "Lexim i Lirë • Pa Abonim",
-              imageSrc: "photo://history and biography old leather bound book cover",
-              imageAlt: "Biografi & Histori - Libër digjital",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-pile-books_23-2148213825.jpg",
+              imageAlt: "Top view of pile of books",
               href: "#gallery"
             }
           ]}
