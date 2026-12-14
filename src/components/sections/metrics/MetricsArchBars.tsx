@@ -45,7 +45,7 @@ const MetricsArchBars = ({
     <section
       ref={sectionRef}
       aria-label={ariaLabel ?? title}
-      className={cn("relative py-[var(--section-space)] text-foreground bg-background overflow-x-clip", className)}
+      className={cn("relative py-[var(--section-space)] text-foreground bg-transparent overflow-x-clip", className)}
     >
       {/* Hairline background grid line */}
       <motion.div

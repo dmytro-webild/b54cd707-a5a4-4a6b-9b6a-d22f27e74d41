@@ -142,7 +142,7 @@
 
   body {
     margin: 0;
-    background: var(--backdrop-light) fixed, var(--background);
+    background: transparent;
     color: var(--foreground);
     font-family: var(--font-body);
     font-weight: 300;

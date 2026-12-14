@@ -58,7 +58,7 @@ const AboutBlurStatementVideo = ({
   return (
     <section
       aria-label={ariaLabel ?? title}
-      className={cn("relative overflow-hidden py-[var(--section-space)] text-foreground bg-background", className)}
+      className={cn("relative overflow-hidden py-[var(--section-space)] text-foreground bg-transparent", className)}
     >
       {/* Background script accent */}
       <p aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*1.9)] leading-none text-accent/10 [font-family:var(--font-accent)] select-none">

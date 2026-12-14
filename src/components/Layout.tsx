@@ -4,15 +4,14 @@ import FooterNewsletterReveal from "@/components/sections/footer/FooterNewslette
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="default" data-pattern="none">
-      {/* Sfondi i përgjithshëm i faqes - Fotografia e bibliotekës së bukur */}
+    <div className="relative isolate min-h-svh flex flex-col bg-transparent text-foreground" data-button="pill" data-card="default" data-pattern="none">
+      {/* Sfondi i përgjithshëm i faqes - Fotografia e bibliotekës së bukur pa asnjë meze, shtresë apo mat */}
       <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
         <img
           src="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
           alt="Sfondi i Bibliotekës së Bukur"
-          className="size-full object-cover scale-105 filter brightness-[0.9] contrast-[1.05]"
+          className="size-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-[1.5px]" />
       </div>
 
       <header data-webild-section="Header">
@@ -63,7 +62,7 @@ export default function Layout() {
       <main className="flex-grow" data-button="pill" data-card="default" data-pattern="none">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-card pt-[clamp(4rem,9svh,6rem)]">
+      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-transparent pt-[clamp(4rem,9svh,6rem)]">
         <FooterNewsletterReveal
           brand="Biblioteka Abdyl Bajraktari"
           logoSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204581338-7eoh7odq.jpg"

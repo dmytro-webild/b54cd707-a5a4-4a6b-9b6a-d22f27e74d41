@@ -141,13 +141,12 @@ const GalleryArchTrack = ({
     <section
       data-scene
       aria-label={ariaLabel ?? title}
-      className={cn("relative py-[var(--section-space)] bg-background text-foreground overflow-x-clip", className)}
+      className={cn("relative py-[var(--section-space)] bg-transparent text-foreground overflow-x-clip", className)}
     >
       {/* Background overlay if provided */}
       {bgImage && (
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20">
           <img src={bgImage} alt="" className="size-full object-cover scale-105" />
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-xs" />
         </div>
       )}
 

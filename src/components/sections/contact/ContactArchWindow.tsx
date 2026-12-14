@@ -81,7 +81,7 @@ const ContactArchWindow = ({
   const fieldStyle = "w-full border-0 border-b border-foreground/30 bg-transparent py-3 text-[length:var(--text-body-lg)] leading-[1.4] text-foreground outline-none transition-colors duration-300 placeholder:text-foreground/30 focus:border-foreground";
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background overflow-hidden", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-transparent overflow-hidden", className)}>
       <div className="mx-auto w-[var(--container)] grid grid-cols-1 gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-2 lg:items-start">
         {/* Left Column: Heading & Information */}
         <div className="flex flex-col">

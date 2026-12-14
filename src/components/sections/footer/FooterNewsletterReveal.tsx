@@ -63,7 +63,7 @@ const FooterNewsletterReveal = ({
     <section
       ref={ref}
       aria-label={ariaLabel}
-      className={cn("relative overflow-x-clip pb-[clamp(1.25rem,2vw,2rem)] pt-[var(--section-space)] text-foreground bg-card", className)}
+      className={cn("relative overflow-x-clip pb-[clamp(1.25rem,2vw,2rem)] pt-[var(--section-space)] text-foreground bg-transparent", className)}
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

@@ -64,7 +64,7 @@ const TestimonialStackPortraits = ({
   return (
     <section
       aria-label={ariaLabel ?? label ?? "Testimonials"}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-transparent", className)}
     >
       <div className="relative mx-auto grid w-[var(--container)] grid-cols-1 items-center gap-[clamp(2rem,5vw,4rem)] lg:grid-cols-2">
         {/* Left column: Portrait in capsule photo frame */}

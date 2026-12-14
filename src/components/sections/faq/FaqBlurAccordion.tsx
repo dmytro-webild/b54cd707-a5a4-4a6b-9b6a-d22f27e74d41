@@ -85,7 +85,7 @@ const FaqBlurAccordion = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-transparent", className)}>
       <div className="relative mx-auto grid w-[var(--container)] max-w-[54rem]">
         <div className="flex min-w-0 flex-col">
           <motion.div {...fade(0)} className="flex items-center">

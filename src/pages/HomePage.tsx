@@ -80,7 +80,6 @@ export default function HomePage() {
         <GalleryArchTrack
           title="Librat Tanë Digjitalë (Pa Abonim)"
           label="( HYNI NË BIBLIOTEKË )"
-          bgImage="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
           items={[
             {
               title: "Klasikët Shqiptarë",
