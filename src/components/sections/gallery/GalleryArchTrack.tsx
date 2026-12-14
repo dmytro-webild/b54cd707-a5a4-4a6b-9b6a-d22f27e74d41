@@ -191,21 +191,30 @@ const GalleryArchTrack = ({
               transition={{ duration: kit.base, ease: EASE, delay: idx * 0.08 }}
               className="kit-card group relative flex flex-col overflow-hidden border border-border/40 p-5 shadow-lg transition-transform duration-500 hover:-translate-y-1"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted">
+              <div
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted cursor-pointer"
+                onClick={() => handleOpenBook(matchingBook)}
+              >
                 <img
                   src={item.imageSrc}
                   alt={item.imageAlt || item.title}
                   className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full bg-background/80 backdrop-blur-md px-3 py-1 text-[length:var(--text-small)] font-mono text-foreground">
+                <span className="absolute left-3 top-3 rounded-full bg-background/85 backdrop-blur-md px-3 py-1 text-[length:var(--text-small)] font-mono text-foreground border border-border/30">
                   {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="absolute right-3 top-3 rounded-full bg-accent text-accent-foreground px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider shadow-sm">
+                  Falas
                 </span>
               </div>
 
               <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
                 <div>
-                  <h3 className="font-serif text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground">
+                  <h3
+                    className="font-serif text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground group-hover:text-primary transition-colors cursor-pointer"
+                    onClick={() => handleOpenBook(matchingBook)}
+                  >
                     {item.title}
                   </h3>
                   {item.date && (
