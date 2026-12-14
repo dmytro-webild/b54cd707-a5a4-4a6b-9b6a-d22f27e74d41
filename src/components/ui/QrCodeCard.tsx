@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { QrCode, Copy, Check, Download, Smartphone } from "lucide-react";
 import { generateQRCodeMatrix } from "@/utils/qrCode";
 
@@ -17,15 +17,22 @@ export default function QrCodeCard({
 }: QrCodeCardProps) {
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const currentUrl = useMemo(() => {
     if (url) return url;
-    if (typeof window !== "undefined" && window.location.href) {
-      return window.location.href;
+    if (mounted && typeof window !== "undefined" && window.location) {
+      // Clean URL without hash fragment for clean QR scanning
+      const cleanUrl = window.location.origin + window.location.pathname;
+      return cleanUrl;
     }
     return "https://abdylbajraktari.edu.al";
-  }, [url]);
+  }, [url, mounted]);
 
   const qrMatrix = useMemo(() => {
     try {
@@ -54,13 +61,14 @@ export default function QrCodeCard({
       const image = new Image();
       image.onload = () => {
         const canvas = document.createElement("canvas");
-        canvas.width = 600;
-        canvas.height = 600;
+        const canvasSize = 800;
+        canvas.width = canvasSize;
+        canvas.height = canvasSize;
         const context = canvas.getContext("2d");
         if (context) {
           context.fillStyle = "#ffffff";
-          context.fillRect(0, 0, 600, 600);
-          context.drawImage(image, 50, 50, 500, 500);
+          context.fillRect(0, 0, canvasSize, canvasSize);
+          context.drawImage(image, 40, 40, canvasSize - 80, canvasSize - 80);
           const png = canvas.toDataURL("image/png");
           const downloadLink = document.createElement("a");
           downloadLink.href = png;
@@ -68,6 +76,7 @@ export default function QrCodeCard({
           document.body.appendChild(downloadLink);
           downloadLink.click();
           document.body.removeChild(downloadLink);
+          SVGURL.revokeObjectURL(blobURL);
           setDownloaded(true);
           setTimeout(() => setDownloaded(false), 2500);
         }
@@ -84,7 +93,7 @@ export default function QrCodeCard({
       data-section="qr-code"
       className={`kit-card relative overflow-hidden p-6 sm:p-8 border border-border/40 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-amber-500/40 ${className}`}
     >
-      {/* Background glow highlights matching Hero & Contact accent glows */}
+      {/* Background glow highlights */}
       <div className="absolute -top-12 -right-12 size-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-12 -left-12 size-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
 
@@ -106,7 +115,7 @@ export default function QrCodeCard({
         </p>
 
         {/* QR Code Container */}
-        <div className="relative mt-6 rounded-[var(--radius-card)] bg-white p-4 shadow-xl border border-amber-500/30 ring-4 ring-amber-500/15 transition-transform duration-300 hover:scale-[1.02]">
+        <div className="relative mt-6 rounded-[var(--radius-card)] bg-white p-3 sm:p-4 shadow-xl border border-amber-500/30 ring-4 ring-amber-500/15 transition-transform duration-300 hover:scale-[1.02]">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${size} ${size}`}
@@ -180,4 +189,3 @@ export default function QrCodeCard({
     </div>
   );
 }
-
