@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import GlassSurface from "@/components/ui/GlassSurface";
 
 type NavItem = { name: string; href: string };
 type Social = { label: string; href: string };
@@ -23,148 +22,106 @@ type NavbarCrossMenuProps = {
 };
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Kreu", href: "#hero" },
+  { name: "Rreth Nesh", href: "#about" },
+  { name: "Librat", href: "#gallery" },
+  { name: "FAQ", href: "#faq" },
+  { name: "Kontakti", href: "#contact-arch-window" },
 ];
 
-const useDarkUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObject<HTMLElement | null>) => {
-  const [dark, setDark] = useState({ logo: false, menu: false });
-  useEffect(() => {
-    let observers: IntersectionObserver[] = [];
-    const watch = () => {
-      observers.forEach((o) => o.disconnect());
-      const targets = document.querySelectorAll("[data-section], [data-section] > *, [data-tone='deep'], [data-nav-dark]");
-      observers = (["logo", "menu"] as const).flatMap((key) => {
-        const el = (key === "logo" ? logoRef : menuRef).current;
-        if (!el) return [];
-        const r = el.getBoundingClientRect();
-        const x = Math.round(r.left + r.width / 2);
-        const y = Math.round(r.top + r.height / 2);
-        const hits = new Set<Element>();
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => (e.isIntersecting ? hits.add(e.target) : hits.delete(e.target)));
-            let top: Element | undefined;
-            hits.forEach((h) => {
-              if (!top || top.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) top = h;
-            });
-            const on = !!top?.matches("[data-tone='deep'], [data-nav-dark]");
-            setDark((prev) => (prev[key] === on ? prev : { ...prev, [key]: on }));
-          },
-          { root: document, rootMargin: `${-y}px ${x + 1 - window.innerWidth}px ${y + 1 - window.innerHeight}px ${-x}px` },
-        );
-        targets.forEach((t) => io.observe(t));
-        return [io];
-      });
-    };
-    watch();
-    window.addEventListener("resize", watch);
-    return () => {
-      observers.forEach((o) => o.disconnect());
-      window.removeEventListener("resize", watch);
-    };
-  }, [logoRef, menuRef]);
-  return dark;
-};
-
 const NavbarCrossMenu = ({
-  brand = "Studio",
+  brand = "Biblioteka Digjitale",
   logoSrc,
-  monogram,
   navItems = DEFAULT_ITEMS,
-  contactLabel = "hello@studio.com",
-  contactHref = "mailto:hello@studio.com",
+  contactLabel = "Na Kontaktoni",
+  contactHref = "#contact-arch-window",
   socials = [],
   menuText = "Menu",
-  closeText = "Close",
-  introDelay,
+  closeText = "Mbyll",
+  introDelay = 0.2,
 }: NavbarCrossMenuProps) => {
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
+  const { ease } = useKitMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
-  const menuRef = useRef<HTMLButtonElement>(null);
-  const close = () => setOpen(false);
-  useMenuDialog(open, panelRef, close);
-  const dark = useDarkUnder(logoRef, menuRef);
-  const glyph = monogram ?? (Array.from(brand)[0] ?? "").toLowerCase();
+  useMenuDialog(open, panelRef, () => setOpen(false));
 
-  const rise = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: "1.5rem" },
-          animate: { opacity: 1, y: "0rem" },
-          transition: { duration: kit.base, ease: kit.ease, delay },
-        };
+  const { scrollY } = useScroll();
+  const shift = useMotionValue(0);
+  const hidden = useRef(false);
+  const last = useRef(0);
 
-  const intro = (offset: number) => (introDelay === undefined ? {} : rise(Math.max(introDelay, 0) + offset));
+  useMotionValueEvent(scrollY, "change", (value) => {
+    const delta = value - last.current;
+    last.current = value;
+    if (Math.abs(delta) < 4) return;
+    const hide = !reduce && value > 160 && delta > 0;
+    if (hide === hidden.current) return;
+    hidden.current = hide;
+    animate(shift, hide ? -110 : 0, { duration: 0.6, ease });
+  });
+
+  const y = useTransform(shift, (value) => `${value}%`);
 
   return (
     <>
-      <header data-nav-chrome className="fixed top-3 sm:top-4 inset-x-0 z-[80] px-[var(--gutter)] pointer-events-none">
-        <GlassSurface
-          blur="0.85em"
-          className={`pointer-events-auto mx-auto w-full max-w-[var(--container)] h-[3.25rem] sm:h-[3.5rem] rounded-full px-4 sm:px-6 flex items-center justify-between border transition-all duration-500 ${
-            open ? "border-transparent bg-transparent shadow-none" : "border-white/30 shadow-2xl"
-          }`}
-        >
-          <a
-            ref={logoRef}
-            href="#"
-            aria-label={brand}
-            className={`flex items-center transition-colors duration-500 ${open ? "text-background" : dark.logo ? "text-deep-foreground" : "text-foreground hover:opacity-80"}`}
-          >
-            <motion.div {...intro(0)} className="flex items-center gap-2.5">
-              {logoSrc ? (
-                <>
-                  <img src={logoSrc} alt={brand} decoding="async" className="h-[2.25rem] w-auto max-w-[8rem] object-contain rounded-full bg-white/90 p-0.5 shadow-xs" />
-                  <span className="font-heading text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)] text-foreground">{brand}</span>
-                </>
-              ) : (
-                <p aria-hidden={monogram ? undefined : true} className="text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)]">{glyph}</p>
-              )}
-            </motion.div>
+      <motion.nav
+        aria-label="Main"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, ease, delay: introDelay }}
+        style={{ y }}
+        className="fixed inset-x-0 top-0 z-50 will-change-transform"
+      >
+        <div className="relative mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] lg:h-[6rem]">
+          <a href="#" className="flex min-w-0 items-center gap-[0.625rem] text-foreground transition-opacity hover:opacity-80">
+            {logoSrc && (
+              <img
+                src={logoSrc}
+                alt={brand}
+                decoding="async"
+                className="size-[2.25rem] rounded-full object-cover shadow-xs border border-foreground/20"
+              />
+            )}
+            <p className="truncate text-[length:var(--text-body-lg)] font-serif uppercase leading-none tracking-[0.04em] lg:text-[length:calc(var(--text-body-lg)*1.35)] pb-[0.2em] -mb-[0.2em]">
+              {brand}
+            </p>
           </a>
 
-          {!open && (
-            <nav aria-label="Quick Navigation" className="hidden md:flex items-center gap-6">
-              {navItems.map((item, i) => (
-                <a
-                  key={`${item.href}-${i}`}
-                  href={item.href}
-                  className="text-[length:var(--text-small)] font-mono uppercase tracking-wider text-foreground/85 transition-colors duration-200 hover:text-foreground"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </nav>
-          )}
+          <div className="flex shrink-0 items-center gap-[clamp(1rem,2.4vw,2.5rem)]">
+            {navItems.length > 0 && (
+              <ul className="hidden items-center gap-[clamp(1rem,2vw,2rem)] lg:flex">
+                {navItems.map((item, i) => (
+                  <li key={`${i}-${item.href}`}>
+                    <a href={item.href} className="whitespace-nowrap text-[length:var(--text-body)] font-normal leading-none text-foreground transition-colors duration-500 hover:text-accent">
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-          <button
-            ref={menuRef}
-            type="button"
-            aria-expanded={open}
-            aria-label={open ? closeText : menuText}
-            onClick={() => setOpen((value) => !value)}
-            className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-500 ${
-              open ? "text-background" : dark.menu ? "text-deep-foreground" : "text-foreground hover:opacity-80"
-            }`}
-          >
-            <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">{open ? closeText : menuText}</span>
-            <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
-              <div
-                className={`relative size-[1.75rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
+            {contactHref && contactLabel && (
+              <a href={contactHref} className="btn-secondary min-h-[2.75rem] py-[0.25rem] pl-[1.125rem] pr-[0.25rem] after:size-[2.125rem] hidden lg:inline-flex">
+                <p className="btn-label">{contactLabel}</p>
+              </a>
+            )}
+
+            {navItems.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-label={open ? closeText : menuText}
+                onClick={() => setOpen((value) => !value)}
+                className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full text-foreground shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_45%,transparent)] lg:hidden cursor-pointer"
               >
-                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
-                <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
-              </div>
-            </motion.div>
-          </button>
-        </GlassSurface>
-      </header>
+                <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+                <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+              </button>
+            )}
+          </div>
+        </div>
+      </motion.nav>
 
       <AnimatePresence>
         {open && (
@@ -174,46 +131,74 @@ const NavbarCrossMenu = ({
             role="dialog"
             aria-modal="true"
             aria-label={menuText}
-            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: reduce ? 0.2 : kit.base, ease: kit.easeInOut }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-foreground pb-[var(--gutter)] pt-[6rem] text-background lg:pt-[7rem]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: "-3vh" }}
+            animate={{ opacity: 1, y: "0vh" }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: "-3vh" }}
+            transition={{ duration: 0.7, ease }}
+            className="fixed inset-0 z-[70] flex flex-col bg-background [background-image:var(--backdrop-light)] text-foreground lg:hidden"
           >
-            <nav aria-label="Main" className="mx-auto flex w-[var(--container)] flex-1 flex-col justify-center">
-              <ul className="flex flex-col items-start">
-                {navItems.map((item, i) => (
-                  <li key={`${i}-${item.href}`}>
-                    <a href={item.href} onClick={close} className="block py-[0.1em]">
-                      <motion.p
-                        {...rise(0.3 + i * 0.06)}
-                        className="text-[length:calc(var(--text-display)*0.62)] leading-[0.95] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-                      >
-                        {item.name}
-                      </motion.p>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <motion.div
-              {...rise(0.3 + navItems.length * 0.06)}
-              className="mx-auto mt-[2.5rem] flex w-[var(--container)] flex-col gap-[1rem] border-t border-background/20 pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between"
-            >
-              <a href={contactHref} onClick={close} className="text-[length:var(--text-body-lg)] leading-[1.2] [overflow-wrap:anywhere]">
-                {contactLabel}
+            <div className="mx-auto flex h-[4.5rem] w-[var(--container)] shrink-0 items-center justify-between">
+              <a href="#" onClick={() => setOpen(false)} className="flex items-center gap-[0.625rem]">
+                {logoSrc && (
+                  <img src={logoSrc} alt={brand} className="size-[2rem] rounded-full object-cover" />
+                )}
+                <p className="truncate text-[length:var(--text-body-lg)] font-serif uppercase leading-none tracking-[0.04em] pb-[0.2em] -mb-[0.2em]">
+                  {brand}
+                </p>
               </a>
-              {socials.length > 0 && (
-                <div className="flex flex-wrap items-center gap-[1.25rem]">
-                  {socials.map((social, i) => (
-                    <a key={`${social.label}-${i}`} href={social.href} className="text-[length:var(--text-small)] font-medium leading-none opacity-70 transition-opacity duration-[var(--dur-fast)] hover:opacity-100">
-                      {social.label}
-                    </a>
-                  ))}
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={closeText}
+                className="flex size-[2.75rem] items-center justify-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_45%,transparent)] cursor-pointer"
+              >
+                <div aria-hidden="true" className="relative size-[1rem]">
+                  <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
+                  <div className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current" />
                 </div>
-              )}
-            </motion.div>
+              </button>
+            </div>
+            <motion.div
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.4, ease }}
+              className="mx-auto h-px w-[var(--container)] origin-center bg-foreground/20"
+            />
+            <ul className="mx-auto mt-[clamp(2rem,8svh,4rem)] flex w-[var(--container)] flex-col gap-[0.75rem] overflow-y-auto">
+              {navItems.map((item, i) => (
+                <li key={`${i}-${item.href}`} className="-mb-[0.12em] overflow-hidden pb-[0.12em]">
+                  <motion.a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    initial={reduce ? false : { y: "105%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 1.1, ease, delay: 0.15 + i * 0.07 }}
+                    className="block font-serif text-[length:var(--text-h1)] leading-[1] [overflow-wrap:anywhere]"
+                  >
+                    {item.name}
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
+
+            {socials.length > 0 && (
+              <div className="mx-auto mt-4 flex w-[var(--container)] flex-wrap items-center gap-4">
+                {socials.map((soc, i) => (
+                  <a key={i} href={soc.href} onClick={() => setOpen(false)} className="text-[length:var(--text-small)] uppercase tracking-wider text-muted-foreground hover:text-foreground">
+                    {soc.label}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {contactHref && contactLabel && (
+              <div className="mx-auto mt-auto w-[var(--container)] pb-[max(var(--gutter),env(safe-area-inset-bottom))] pt-[2rem]">
+                <a href={contactHref} onClick={() => setOpen(false)} className="btn-primary w-full justify-between">
+                  <p className="btn-label">{contactLabel}</p>
+                </a>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

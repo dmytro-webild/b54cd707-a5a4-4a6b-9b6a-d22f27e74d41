@@ -1,194 +1,195 @@
-import { useId } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Link = { text: string; href?: string };
+type LinkItem = { text: string; href: string };
+type SocialItem = { text: string; href: string };
 
 type FooterNewsletterRevealProps = {
   brand?: string;
   logoSrc?: string;
-  socials?: Link[];
+  socials?: SocialItem[];
   message?: string;
   messageMuted?: string;
   email?: string;
   newsletterTitle?: string;
   newsletterDescription?: string;
+  submitText?: string;
+  links?: LinkItem[];
+  copyright?: string;
   namePlaceholder?: string;
   emailPlaceholder?: string;
-  submitText?: string;
   successText?: string;
   sendingText?: string;
   errorText?: string;
-  onSubscribe?: (data: { name: string; email: string }) => void;
-  links?: Link[];
-  copyright?: string;
   ariaLabel?: string;
   className?: string;
 };
 
 const FooterNewsletterReveal = ({
-  brand = "Studio",
-  logoSrc,
-  socials = [
-    { text: "BE", href: "#" },
-    { text: "IG", href: "#" },
-    { text: "X", href: "#" },
-  ],
-  message = "We would love to hear from you,",
-  messageMuted = "whether you have a project in mind or just want to say hi.",
-  email = "hello@studio.com",
-  newsletterTitle = "Join our newsletter",
-  newsletterDescription = "A monthly note on design, type and the work.",
-  namePlaceholder = "Name",
-  emailPlaceholder = "Email",
-  submitText = "Send",
-  successText = "Thanks, you are on the list.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  onSubscribe,
-  links = [
-    { text: "Projects", href: "#" },
-    { text: "About", href: "#" },
-    { text: "Blog", href: "#" },
-    { text: "Contact", href: "#" },
-  ],
-  copyright,
-  ariaLabel,
+  brand = "Biblioteka Abdyl Bajraktari",
+  socials = [],
+  message = "Keni pyetje apo sugjerime për librat tanë digjitalë?",
+  email = "biblioteka@abdylbajraktari.edu.al",
+  newsletterTitle = "Njoftohuni për librat e rinj",
+  newsletterDescription = "Pranoni njoftime dritare për titujt më të rinj falas që shtohen në bibliotekën tonë.",
+  submitText = "Njoftohu",
+  links = [],
+  copyright = "© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara.",
+  emailPlaceholder = "Adresa email",
+  successText = "Faleminderit, u regjistruat për njoftime!",
+  sendingText = "Duke u dërguar...",
+  errorText = "Diçka shkoi gabim, ju lutemi provoni përsëri.",
+  ariaLabel = "Footer",
   className,
 }: FooterNewsletterRevealProps) => {
-  const form = useSiteForm((fields) => onSubscribe?.({ name: fields.name ?? "", email: fields.email ?? "" }));
-  const uid = useId();
+  const form = useSiteForm();
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const letters = Array.from(brand);
-  const hidden = { opacity: 0, y: kit.distance };
-  const shown = { opacity: 1, y: 0 };
+  const { ease } = useKitMotion();
+  const ref = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["8vw", "-8vw"]);
+
+  const words = brand.split(/\s+/).filter(Boolean);
+  const fit = Math.max(brand.length, 5) * 0.66;
 
   return (
-    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative overflow-hidden bg-card text-card-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col pt-[clamp(2rem,4vw,3rem)]">
-        <div className="flex items-start justify-between gap-6">
-          {logoSrc ? (
-            <div className="flex items-center gap-3">
-              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-10 w-auto rounded-full bg-white/90 p-0.5 shadow-xs" />
-              <p className="text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
-            </div>
-          ) : (
-            <p className="text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
-          )}
-          {socials.length > 0 && (
-            <ul className="flex flex-wrap justify-end gap-x-3 gap-y-1 text-[length:var(--text-small)] font-medium leading-[1.2]">
-              {socials.map((social, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  {index > 0 && <p aria-hidden="true" className="text-muted-foreground">/</p>}
-                  <a href={social.href ?? "#"} className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
-                    {social.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="mt-[clamp(2rem,5vw,4rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-14 lg:grid-cols-12">
-          <div className="flex min-w-0 flex-col gap-[clamp(2rem,4vw,3.5rem)] lg:col-span-6 xl:col-span-5">
-            <motion.div
-              initial={reduce ? false : hidden}
-              whileInView={shown}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ duration: kit.base, ease: kit.ease }}
-              className="max-w-[18em] text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.02em] [font-family:var(--font-heading)]"
-            >
-              <div className="inline">{message}</div>
-              {messageMuted && <> <div className="inline not-italic text-muted-foreground">{messageMuted}</div></>}
-            </motion.div>
-            {email && (
-              <motion.a
-                href={`mailto:${email}`}
-                initial={reduce ? false : hidden}
-                whileInView={shown}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
-              >
-                {email}
-              </motion.a>
+    <section
+      ref={ref}
+      aria-label={ariaLabel}
+      className={cn("relative overflow-x-clip pb-[clamp(1.25rem,2vw,2rem)] pt-[var(--section-space)] text-foreground bg-card", className)}
+    >
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Newsletter / Contact Left Column */}
+          <div className="flex flex-col">
+            {newsletterTitle && (
+              <p className="font-script text-[length:var(--text-script)] leading-[0.9] text-accent">
+                {newsletterTitle}
+              </p>
             )}
-          </div>
+            {newsletterDescription && (
+              <p className="mt-[0.75rem] max-w-[24rem] text-balance text-[length:var(--text-body)] font-light leading-[1.6] text-foreground/75">
+                {newsletterDescription}
+              </p>
+            )}
 
-          <div className="flex min-w-0 flex-col lg:col-span-6 xl:col-span-5 xl:col-start-8">
-            <motion.h2
-              initial={reduce ? false : hidden}
-              whileInView={shown}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.05 }}
-              className="max-w-[8em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-            >
-              {newsletterTitle}
-            </motion.h2>
-            {newsletterDescription && <p className="mt-3 text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">{newsletterDescription}</p>}
-            {form.sent ? (
-              <p role="status" className="mt-8 text-[length:var(--text-body-lg)] leading-[1.35]">{successText}</p>
-            ) : (
-              <form onSubmit={form.onSubmit} className="mt-6 flex flex-col gap-4">
-                {form.honeypot}
-                <label htmlFor={`${uid}-name`} className="sr-only">{namePlaceholder}</label>
-                <input id={`${uid}-name`} name="name" autoComplete="name" placeholder={namePlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <label htmlFor={`${uid}-email`} className="sr-only">{emailPlaceholder}</label>
-                <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" placeholder={emailPlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary mt-2 w-full uppercase">
-                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+            <form onSubmit={form.onSubmit} className="mt-[1.5rem] flex max-w-[26rem] flex-col gap-3">
+              {form.honeypot}
+              <div className="flex items-center gap-[1rem] border-b border-foreground/30 pb-[0.5rem]">
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  aria-label={emailPlaceholder}
+                  placeholder={emailPlaceholder}
+                  className="min-w-0 flex-1 bg-transparent py-[0.5rem] text-[length:var(--text-body)] font-light text-foreground placeholder:text-foreground/50 focus:outline-none"
+                />
+                <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-link shrink-0 whitespace-nowrap text-foreground">
+                  <p className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}</p>
                 </button>
-              </form>
+              </div>
+              {form.sent && (
+                <p role="status" className="text-[length:var(--text-small)] text-accent">{successText}</p>
+              )}
+            </form>
+          </div>
+
+          {/* Links & Socials Right Column */}
+          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3">
+            {links.length > 0 && (
+              <div className="flex min-w-0 flex-col gap-[0.75rem]">
+                <p className="kit-label text-foreground/50">Lidhjet</p>
+                <ul className="flex flex-col gap-[0.5rem]">
+                  {links.map((link, j) => (
+                    <li key={`${j}-${link.text}`}>
+                      <a href={link.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
+                        {link.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {socials.length > 0 && (
+              <div className="flex min-w-0 flex-col gap-[0.75rem]">
+                <p className="kit-label text-foreground/50">Rrjetet Sociale</p>
+                <ul className="flex flex-col gap-[0.5rem]">
+                  {socials.map((soc, j) => (
+                    <li key={`${j}-${soc.text}`}>
+                      <a href={soc.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
+                        {soc.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {email && (
+              <div className="flex min-w-0 flex-col gap-[0.75rem] col-span-2 sm:col-span-1">
+                <p className="kit-label text-foreground/50">Email</p>
+                <a href={`mailto:${email}`} className="text-[length:var(--text-small)] font-light leading-[1.4] text-foreground [overflow-wrap:anywhere] hover:opacity-60">
+                  {email}
+                </a>
+              </div>
             )}
           </div>
         </div>
 
-        <div className="mt-[clamp(4rem,9vw,8rem)] flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          {links.length > 0 && (
-            <nav aria-label="Footer">
-              <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[length:var(--text-body)]">
-                {links.map((link, index) => (
-                  <li key={index}>
-                    <a href={link.href ?? "#"} className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
-                      {link.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+        {/* Separator Line */}
+        <motion.div
+          aria-hidden="true"
+          initial={reduce ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.4, ease }}
+          className="mt-[clamp(3rem,6vw,5rem)] h-px w-full origin-center bg-foreground/20"
+        />
+
+        {/* Giant Brand Wordmark */}
+        <div className="relative mt-[clamp(2rem,4vw,3.5rem)] [container-type:inline-size]">
+          {message && (
+            <motion.p
+              aria-hidden="true"
+              style={reduce ? undefined : { x: drift }}
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-script text-[length:24cqw] leading-none text-accent/15 will-change-transform select-none"
+            >
+              {message}
+            </motion.p>
           )}
-          <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright ?? `© ${new Date().getFullYear()} ${brand}`}</p>
+
+          <motion.div
+            initial={reduce ? false : "hidden"}
+            whileInView="shown"
+            viewport={{ once: true, margin: "" }}
+            style={{ fontSize: `calc(100cqw / ${fit})` }}
+            className="relative flex justify-center whitespace-nowrap font-serif leading-[0.92] uppercase"
+          >
+            <p className="sr-only">{brand}</p>
+            {words.map((word, i) => (
+              <div key={i} aria-hidden="true" className="-mb-[0.12em] -mt-[0.14em] overflow-hidden pb-[0.12em] pt-[0.14em] [&:not(:last-child)]:mr-[0.25em]">
+                <motion.p variants={{ hidden: { y: "105%" }, shown: { y: "0%", transition: { duration: 1.3, ease, delay: 0.1 + i * 0.08 } } }} className="inline-block">
+                  {word}
+                </motion.p>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
-        <div className="@container mt-[clamp(1.5rem,3vw,2.5rem)] w-full">
-          <div
-            aria-hidden="true"
-            style={{ fontSize: `calc(100cqw / ${Math.max(3, letters.length * 0.62).toFixed(2)})` }}
-            className="whitespace-nowrap pb-[0.04em] text-center leading-[0.82] tracking-[-0.05em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-          >
-            {letters.map((letter, i) => (
-              <motion.div
-                key={i}
-                initial={reduce ? false : { opacity: 0, y: "0.25em" }}
-                whileInView={shown}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.05 }}
-                className="inline-block"
-              >
-                {letter === " " ? " " : letter}
-              </motion.div>
-            ))}
-          </div>
+        {/* Copyright */}
+        <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-col gap-[0.75rem] sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[length:var(--text-small)] font-light text-foreground/60">{copyright}</p>
         </div>
       </div>
-    </footer>
+    </section>
   );
 };
 

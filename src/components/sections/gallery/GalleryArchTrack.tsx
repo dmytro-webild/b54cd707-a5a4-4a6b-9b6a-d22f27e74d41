@@ -1,9 +1,10 @@
-import { useState } from "react";
-import SpatialCardSlider, { type SpatialCardItem } from "@/components/showcase/SpatialCardSlider";
-import BookReaderModal from "@/components/reader/BookReaderModal";
-import { BOOKS_CATALOG, type BookData } from "@/data/booksData";
+import { useState, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import BookReaderModal from "@/components/reader/BookReaderModal";
+import { BOOKS_CATALOG, type BookData } from "@/data/booksData";
+import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -27,56 +28,96 @@ export type GalleryArchTrackProps = {
 const DEFAULT_ITEMS: Project[] = [
   {
     title: "Klasikët Shqiptarë",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/business-card-notebook-coffee-cup-near-case-glasses_23-2148128517.jpg",
-    imageAlt: "Business card on notebook and coffee cup near case and glasses",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/white-page-notebook-spiral-notepad-ampersand-symbol-pencil-dual-background_23-2147907139.jpg",
+    imageAlt: "notebook and pencil on desk",
     href: "#gallery",
   },
   {
     title: "Letërsi për Fëmijë",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/kids-playing-with-play-dough_23-2149572113.jpg",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/kids-playing-with-play-dough_23-2149572102.jpg",
     imageAlt: "Kids playing with play dough",
     href: "#gallery",
   },
   {
     title: "Shkencë & Digjital",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/front-view-young-female-chemist-white-suit-front-table-holding-notepad_140725-19329.jpg",
-    imageAlt: "Front view of young female chemist in white suit in front of table holding notepad",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/science-elements-lab-with-empty-notepad_23-2148697226.jpg",
+    imageAlt: "Science elements in lab with empty notepad",
     href: "#gallery",
   },
   {
     title: "Letërsi Botërore",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/books-blue-candle-coffee-glasses_23-2147617679.jpg",
-    imageAlt: "Books, blue candle, coffee and glasses",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/book-drink-near-scarf-leaves_23-2147885972.jpg",
+    imageAlt: "Book and drink near scarf and leaves",
     href: "#gallery",
   },
   {
     title: "Poezi dhe Art",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/top-view-pressed-flowers_23-2150306310.jpg",
-    imageAlt: "Top view of pressed flowers",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/top-view-flower-press-with-book_23-2150443470.jpg",
+    imageAlt: "Top view flower press with book",
     href: "#gallery",
   },
   {
     title: "Biografi & Histori",
-    date: "_2026",
-    imageSrc: "https://img.b2bpic.net/free-photo/literature-concept-with-reading-glasses_23-2147690497.jpg",
-    imageAlt: "Literature concept with reading glasses",
+    date: "Lexim i Lirë • Pa Abonim",
+    imageSrc: "https://img.b2bpic.net/free-photo/two-stacks-books-put-ground_23-2147663500.jpg",
+    imageAlt: "Two stacks of books put on ground",
     href: "#gallery",
   },
 ];
 
+const EASE = [0.19, 1, 0.22, 1] as const;
+
+function LetterTitle({ title }: { title: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const reduce = useReducedMotion();
+  const inView = useInView(ref, { once: true, margin: "0px 0px 0px 0px" });
+  const show = reduce || inView;
+  const words = title.split(/\s+/).filter(Boolean);
+  const total = Math.max(1, title.replace(/\s/g, "").length);
+  let index = 0;
+
+  return (
+    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap justify-center gap-x-[0.3em] text-center text-[length:min(var(--text-h1),10vw)] leading-[1] uppercase tracking-[0.05em] font-serif">
+      <div className="sr-only">{title}</div>
+      {words.map((word, wi) => (
+        <div key={wi} aria-hidden="true" className="flex max-w-full flex-wrap justify-center">
+          {Array.from(word).map((char) => {
+            const i = index++;
+            const mix = Math.round(78 - (i / Math.max(1, total - 1)) * 62);
+            return (
+              <motion.div
+                key={i}
+                className="inline-block"
+                style={{ color: `color-mix(in srgb, var(--foreground) ${mix}%, var(--tint-3))` }}
+                initial={reduce ? false : { y: "-50%", opacity: 0 }}
+                animate={show ? { y: "0%", opacity: 1 } : { y: "-50%", opacity: 0 }}
+                transition={{ duration: 1, ease: EASE, delay: i * 0.04 }}
+              >
+                {char}
+              </motion.div>
+            );
+          })}
+        </div>
+      ))}
+    </h2>
+  );
+}
+
 const GalleryArchTrack = ({
-  title = "Librat Tanë Digjitalë",
-  label = "( 2026 )",
+  title = "Librat Tanë Digjitalë (Pa Abonim)",
+  label = "( HYNI NË BIBLIOTEKË )",
   bgImage,
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
 }: GalleryArchTrackProps) => {
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
   const [selectedBook, setSelectedBook] = useState<BookData | null>(null);
   const [isReaderOpen, setIsReaderOpen] = useState(false);
 
@@ -89,58 +130,102 @@ const GalleryArchTrack = ({
     setIsReaderOpen(true);
   };
 
-  const sliderItems: SpatialCardItem[] = items.map((item, idx) => {
-    // Find matching book data or fallback by index
-    const matchingBook =
-      BOOKS_CATALOG.find(
-        (b) => b.title.toLowerCase().trim() === item.title.toLowerCase().trim()
-      ) || BOOKS_CATALOG[idx % BOOKS_CATALOG.length];
-
-    return {
-      imageSrc: item.imageSrc,
-      imageAlt: item.imageAlt ?? item.title,
-      title: item.title,
-      description: item.date,
-      href: item.href,
-      bookData: matchingBook,
-      onRead: () => handleOpenBook(matchingBook),
-    };
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true, margin: "0px 0px 0px 0px" },
+    transition: { duration: kit.slow, ease: EASE, delay },
   });
 
   return (
     <section
       data-scene
       aria-label={ariaLabel ?? title}
-      className={cn("relative bg-background text-foreground py-[var(--section-space)] overflow-hidden", className)}
+      className={cn("relative py-[var(--section-space)] bg-background text-foreground overflow-x-clip", className)}
     >
+      {/* Background overlay if provided */}
       {bgImage && (
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src={bgImage}
-            alt="Bibliotekë e madhe"
-            className="h-full w-full object-cover object-center scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2b1b17]/90 via-[#2b1b17]/75 to-[#2b1b17]/95 backdrop-blur-[2px]" />
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20">
+          <img src={bgImage} alt="" className="size-full object-cover scale-105" />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-xs" />
         </div>
       )}
-      <div className="relative z-10 w-[var(--container)] mx-auto">
-        <div className="mb-[clamp(2rem,4vw,3.5rem)] flex flex-col-reverse items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-          <h2 className="text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
-            {title}
-          </h2>
-          {label && (
-            <p className="flex shrink-0 items-center gap-2 whitespace-nowrap lg:pb-[0.6em] text-[length:var(--text-small)] font-medium leading-none text-muted-foreground before:h-3 before:w-2.5 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']">
-              {label.replace(/^\(\s*|\s*\)$/g, "")}
-            </p>
-          )}
-        </div>
 
-        <SpatialCardSlider
-          items={sliderItems}
-          prevLabel="Mëparshme"
-          nextLabel="Tjetra"
-          ariaLabel={title}
-        />
+      {/* Decorative vertical center line */}
+      <motion.div
+        aria-hidden="true"
+        initial={reduce ? false : { scaleY: 0 }}
+        whileInView={{ scaleY: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.6, ease: EASE }}
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-px origin-top bg-foreground/10"
+      />
+
+      <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col items-center">
+        {label && (
+          <motion.p
+            {...fade(0.1)}
+            className="text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]"
+          >
+            {label.replace(/^\(\s*|\s*\)$/g, "")}
+          </motion.p>
+        )}
+
+        <LetterTitle title={title} />
+      </div>
+
+      {/* Book Cards Grid in Capsule / Lustre styling */}
+      <div className="relative z-10 mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] grid w-[var(--container)] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, idx) => {
+          const matchingBook =
+            BOOKS_CATALOG.find(
+              (b) => b.title.toLowerCase().trim() === item.title.toLowerCase().trim()
+            ) || BOOKS_CATALOG[idx % BOOKS_CATALOG.length];
+
+          return (
+            <motion.div
+              key={idx}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: kit.base, ease: EASE, delay: idx * 0.08 }}
+              className="kit-card group relative flex flex-col overflow-hidden border border-border/40 p-5 shadow-lg transition-transform duration-500 hover:-translate-y-1"
+            >
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted">
+                <img
+                  src={item.imageSrc}
+                  alt={item.imageAlt || item.title}
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+                <span className="absolute left-3 top-3 rounded-full bg-background/80 backdrop-blur-md px-3 py-1 text-[length:var(--text-small)] font-mono text-foreground">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
+                <div>
+                  <h3 className="font-serif text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground">
+                    {item.title}
+                  </h3>
+                  {item.date && (
+                    <p className="mt-1 text-[length:var(--text-small)] text-foreground/60">
+                      {item.date}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleOpenBook(matchingBook)}
+                  className="btn-primary mt-2 w-full justify-between"
+                >
+                  <p className="btn-label">Lexo Librin Falas</p>
+                </button>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
 
       {/* Fullscreen Book Reader Modal */}

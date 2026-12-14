@@ -1,121 +1,168 @@
-import { Fragment, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Faq = { title: string; description: string };
+type FaqItem = {
+  title?: string;
+  description?: string;
+  question?: string;
+  answer?: string;
+};
 
 type FaqBlurAccordionProps = {
   title?: string;
   description?: string;
-  items?: Faq[];
+  items?: FaqItem[];
   ariaLabel?: string;
   className?: string;
 };
 
-const defaultItems: Faq[] = [
-  { title: "How long does a project take?", description: "Most brand projects run six to ten weeks. Websites add four to eight weeks depending on scope." },
-  { title: "Do you offer support after launch?", description: "Yes. We offer a monthly plan for updates, new pages and fresh brand assets." },
-  { title: "How do payments work?", description: "Half up front to book the slot, the rest split across agreed milestones." },
+const EASE = [0.19, 1, 0.22, 1] as const;
+
+function LetterTitle({ title }: { title: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const reduce = useReducedMotion();
+  const inView = useInView(ref, { once: true, margin: "0px 0px 0px 0px" });
+  const show = reduce || inView;
+  const words = title.split(/\s+/).filter(Boolean);
+  const total = Math.max(1, title.replace(/\s/g, "").length);
+  let index = 0;
+
+  return (
+    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap gap-x-[0.35em] text-left text-[length:min(var(--text-h1),11vw)] leading-[1] uppercase tracking-[0.05em] font-serif">
+      <div className="sr-only">{title}</div>
+      {words.map((word, wi) => (
+        <div key={wi} aria-hidden="true" className="flex max-w-full flex-wrap">
+          {Array.from(word).map((char) => {
+            const i = index++;
+            const mix = Math.round(78 - (i / Math.max(1, total - 1)) * 62);
+            return (
+              <motion.div
+                key={i}
+                className="inline-block"
+                style={{ color: `color-mix(in srgb, var(--foreground) ${mix}%, var(--tint-3))` }}
+                initial={reduce ? false : { y: "-50%", opacity: 0 }}
+                animate={show ? { y: "0%", opacity: 1 } : { y: "-50%", opacity: 0 }}
+                transition={{ duration: 1, ease: EASE, delay: i * 0.04 }}
+              >
+                {char}
+              </motion.div>
+            );
+          })}
+        </div>
+      ))}
+    </h2>
+  );
+}
+
+const defaultItems: FaqItem[] = [
+  { title: "A duhet të abonohem apo regjistrohem për të lexuar?", description: "Jo, absolutisht! Të gjithë librat tanë digjitalë mund të lexohen nga çdokush lirisht, pa pasur nevojë për asnjë abonim, regjistrim apo pagesë." },
+  { title: "Si mund të qasem në libra?", description: "Mjafton të zgjidhni titullin që dëshironi te katalogu dhe ai hapet menjëherë për lexim falas në shfletuesin tuaj." },
+  { title: "A ka ndonjë kosto apo tarifë fshehur?", description: "Jo, të gjitha shërbimet dhe librat e bibliotekës digjitale janë 100% falas për të gjithë nxënësit dhe lexuesit." }
 ];
 
 const FaqBlurAccordion = ({
-  title = "Questions, answered.",
-  description = "Everything clients usually ask before we start. Still curious? Write to us.",
+  title = "Pyetje të shpeshta",
+  description = "Gjeni përgjigjet për leximin e lirë, qasjen e menjëhershme pa abonim dhe shërbimet e bibliotekës sonë.",
   items = defaultItems,
   ariaLabel,
   className,
 }: FaqBlurAccordionProps) => {
-  const reduce = !!useReducedMotion();
+  const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const [open, setOpen] = useState<number[]>([]);
-  const words = title.split(/\s+/).filter(Boolean);
-  const toggle = (index: number) => setOpen((list) => (list.includes(index) ? list.filter((i) => i !== index) : [...list, index]));
-  const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: "1.5rem" },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.4 },
-    transition: { duration: kit.base, ease: kit.ease, delay },
+  const baseId = useId();
+  const [open, setOpen] = useState<number | null>(0);
+
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true, margin: "0px 0px 0px 0px" },
+    transition: { duration: kit.slow, ease: EASE, delay },
   });
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:grid-cols-12">
-        <div className="flex flex-col gap-[clamp(1rem,1.6vw,1.5rem)] lg:sticky lg:top-[clamp(5rem,8vw,7rem)] lg:col-span-5 lg:self-start">
-          <h2
-            aria-label={title}
-            className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-          >
-            {words.map((word, index) => (
-              <Fragment key={index}>
-                <motion.div aria-hidden="true" {...rise(index * 0.04)} className="inline-block">
-                  {word}
-                </motion.div>
-                {index < words.length - 1 ? " " : null}
-              </Fragment>
-            ))}
-          </h2>
+    <section aria-label={ariaLabel ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}>
+      <div className="relative mx-auto grid w-[var(--container)] max-w-[54rem]">
+        <div className="flex min-w-0 flex-col">
+          <motion.div {...fade(0)} className="flex items-center">
+            <svg aria-hidden="true" width="9" height="9" viewBox="0 0 8 8" fill="none" className="text-foreground">
+              <circle cx="4" cy="4" r="3" fill="currentColor" />
+            </svg>
+          </motion.div>
+
           {description && (
-            <motion.p {...rise(0.15)} className="max-w-[32ch] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+            <motion.p {...fade(0.1)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]">
               {description}
             </motion.p>
           )}
-        </div>
-        <ul className="border-t border-border lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
-          {items.map((item, index) => {
-            const isOpen = open.includes(index);
-            return (
-              <motion.li key={index} {...rise(Math.min(index, 8) * 0.05)} className="border-b border-border">
-                <h3 className="m-0">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
-                  onClick={() => toggle(index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-[var(--gap)] py-[clamp(1rem,1.6vw,1.25rem)] text-left"
+
+          <LetterTitle title={title} />
+
+          <ul className="mt-[clamp(2rem,4vw,3.5rem)] w-full border-b border-foreground/15">
+            {items.map((item, index) => {
+              const qText = item.title || item.question || "";
+              const aText = item.description || item.answer || "";
+              const isOpen = open === index;
+              const panelId = `${baseId}-${index}`;
+
+              return (
+                <motion.li
+                  key={index}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "" }}
+                  transition={{ duration: kit.slow, ease: EASE, delay: Math.min(index, 4) * 0.06 }}
+                  className="border-t border-foreground/15"
                 >
-                  <p className="min-w-0 text-[length:var(--text-body)] font-medium leading-[1.35] tracking-normal [font-family:var(--font-body)] [overflow-wrap:anywhere]">{item.title}</p>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    className={cn("h-4 w-4 shrink-0 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)]", isOpen && "rotate-180")}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    className="grid w-full cursor-pointer grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-[var(--gap)] py-[clamp(1.125rem,1.6vw,1.375rem)] text-left hover:text-accent transition-colors"
                   >
-                    <path d="M3 6l5 5 5-5" />
-                  </svg>
-                </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-answer-${index}`}
-                      initial={reduce ? false : { height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={reduce ? undefined : { height: 0 }}
-                      transition={{ duration: kit.base * 0.6, ease: kit.easeInOut }}
-                      className="overflow-hidden"
+                    <p aria-hidden="true" className="text-[length:var(--text-label)] leading-none tabular-nums text-foreground/50 font-mono">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.35] [overflow-wrap:anywhere]">
+                      {qText}
+                    </p>
+                    <div
+                      className={cn(
+                        "flex size-6 items-center justify-center rounded-full border border-foreground/30 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                        isOpen && "rotate-45"
+                      )}
                     >
-                      <motion.p
-                        initial={reduce ? false : { opacity: 0, y: "1rem" }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reduce ? undefined : { opacity: 0 }}
-                        transition={{ duration: kit.base, ease: kit.ease, delay: 0.08 }}
-                        className="max-w-[46ch] pb-[clamp(1.25rem,2vw,1.5rem)] pr-8 text-[length:var(--text-body)] leading-[1.55] text-muted-foreground [overflow-wrap:anywhere]"
+                      <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                        <path d="M5 1V9M1 5H9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                      </svg>
+                    </div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: kit.base, ease: EASE }}
+                        className="overflow-hidden"
                       >
-                        {item.description}
-                      </motion.p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.li>
-            );
-          })}
-        </ul>
+                        <p className="pb-[clamp(1.25rem,1.8vw,1.75rem)] pl-[calc(2.25rem+var(--gap))] pr-[calc(1.5rem+var(--gap))] text-[length:var(--text-body)] leading-[1.6] text-foreground/75">
+                          {aText}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

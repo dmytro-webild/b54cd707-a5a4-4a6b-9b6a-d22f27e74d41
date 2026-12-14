@@ -139,7 +139,7 @@ export default function BookReaderModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className={`relative flex flex-col w-full max-w-5xl h-[92vh] max-h-[850px] rounded-[var(--radius-card)] ${styles.bg} ${styles.text} shadow-2xl overflow-hidden border ${styles.border}`}
+        className={`relative flex flex-col w-full max-w-5xl h-[92vh] max-h-[850px] rounded-[var(--radius-card)] ${styles.bg} ${styles.text} shadow-[0_35px_90px_rgba(0,0,0,0.85)] overflow-hidden border border-amber-500/30`}
       >
         {/* Top Navigation Bar */}
         <div className={`flex items-center justify-between px-4 sm:px-6 py-3 border-b ${styles.border} ${styles.cardBg} shrink-0`}>
@@ -380,7 +380,7 @@ export default function BookReaderModal({
           <div className="flex-1 flex flex-col overflow-hidden p-3 sm:p-6 md:p-8">
             {/* Book Page Card */}
             <div
-              className={`flex-1 flex flex-col rounded-[var(--radius-card)] p-6 sm:p-8 md:p-10 shadow-lg border ${styles.paperBg} overflow-y-auto transition-colors duration-200`}
+              className={`flex-1 flex flex-col rounded-[var(--radius-card)] p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border ${styles.paperBg} overflow-y-auto transition-colors duration-200 relative`}
             >
               {/* Chapter Header */}
               <div className="pb-4 mb-6 border-b border-current/15 text-center">
