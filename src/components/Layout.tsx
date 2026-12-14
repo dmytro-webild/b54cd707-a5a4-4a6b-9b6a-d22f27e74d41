@@ -54,7 +54,7 @@ export default function Layout() {
             },
             {
               label: "Kodi QR",
-              href: "#contact-arch-window"
+              href: "#qr-code"
             }
           ]}
           introDelay={1.2}
@@ -103,6 +103,10 @@ export default function Layout() {
             {
               text: "Kontakti",
               href: "#contact-arch-window"
+            },
+            {
+              text: "Kodi QR",
+              href: "#qr-code"
             }
           ]}
           copyright="© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara."

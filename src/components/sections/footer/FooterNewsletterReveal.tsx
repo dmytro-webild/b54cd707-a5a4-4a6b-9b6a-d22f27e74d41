@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
+import QrCodeCard from "@/components/ui/QrCodeCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -66,9 +67,9 @@ const FooterNewsletterReveal = ({
       className={cn("relative overflow-x-clip pb-[clamp(1.25rem,2vw,2rem)] pt-[var(--section-space)] text-foreground bg-transparent", className)}
     >
       <div className="mx-auto w-[var(--container)]">
-        <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid grid-cols-1 gap-[clamp(2.5rem,4vw,3.5rem)] lg:grid-cols-12 lg:items-start">
           {/* Newsletter / Contact Left Column */}
-          <div className="flex flex-col">
+          <div className="flex flex-col lg:col-span-4">
             {newsletterTitle && (
               <p className="font-script text-[length:var(--text-script)] leading-[0.9] text-accent">
                 {newsletterTitle}
@@ -101,8 +102,8 @@ const FooterNewsletterReveal = ({
             </form>
           </div>
 
-          {/* Links & Socials Right Column */}
-          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3">
+          {/* Links & Socials Middle Column */}
+          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3 lg:col-span-4">
             {links.length > 0 && (
               <div className="flex min-w-0 flex-col gap-[0.75rem]">
                 <p className="kit-label text-foreground/50">Lidhjet</p>
@@ -141,6 +142,11 @@ const FooterNewsletterReveal = ({
                 </a>
               </div>
             )}
+          </div>
+
+          {/* QR Code Right Column */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <QrCodeCard className="w-full max-w-sm" />
           </div>
         </div>
 
