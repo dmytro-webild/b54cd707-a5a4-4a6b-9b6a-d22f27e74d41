@@ -6,6 +6,9 @@ import { twMerge } from "tailwind-merge";
 import { useFullBleed } from "@/components/kit/useFullBleed";
 import Media from "@/components/kit/Media";
 
+import { BookOpen } from "lucide-react";
+import { type BookData } from "@/data/booksData";
+
 if (typeof window !== "undefined") {
   gsap.registerPlugin(CustomEase);
 }
@@ -18,6 +21,8 @@ export type SpatialCardItem = {
   imageSrc: string;
   imageAlt?: string;
   href?: string;
+  bookData?: BookData;
+  onRead?: (bookData?: BookData) => void;
 };
 
 export type SpatialCardSliderProps = {
@@ -198,7 +203,12 @@ const SpatialCardSlider = ({
                 cardRefs.current[i] = el;
               }}
               aria-hidden={i % total !== active || i >= total ? true : undefined}
-              className="flex w-[15em] flex-col gap-3 rounded-[var(--radius-card)] bg-card border border-border/60 p-3 pb-4 text-card-foreground shadow-lg will-change-transform [grid-area:1/1] md:w-[20em] md:p-4 md:pb-5"
+              className="group flex w-[15em] flex-col gap-3 rounded-[var(--radius-card)] bg-card border border-border/60 p-3 pb-4 text-card-foreground shadow-lg will-change-transform [grid-area:1/1] md:w-[20em] md:p-4 md:pb-5 cursor-pointer hover:border-primary/50 transition-colors"
+              onClick={() => {
+                if (item.onRead) {
+                  item.onRead(item.bookData);
+                }
+              }}
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/40 shadow-inner">
                 <Media
@@ -207,11 +217,14 @@ const SpatialCardSlider = ({
                   draggable={false}
                   loading={i < total ? "eager" : "lazy"}
                   decoding="async"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-mono text-white tracking-wider uppercase font-medium">
+                  Lexim Falas
+                </div>
               </div>
               <div data-effect-copy className="flex flex-col gap-1 px-1.5 pt-1 text-left">
-                <h3 className="w-full truncate text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-normal leading-tight text-foreground">
+                <h3 className="w-full truncate text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-normal leading-tight text-foreground group-hover:text-primary transition-colors">
                   {item.title}
                 </h3>
                 {item.description && (
@@ -219,6 +232,19 @@ const SpatialCardSlider = ({
                     {item.description}
                   </p>
                 )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (item.onRead) {
+                      item.onRead(item.bookData);
+                    }
+                  }}
+                  className="btn-primary w-full mt-2 py-2 text-xs font-bold flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span className="btn-label">Lexo Librin Tani</span>
+                </button>
               </div>
             </div>
           ))}

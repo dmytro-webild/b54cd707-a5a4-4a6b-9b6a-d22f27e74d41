@@ -1,4 +1,7 @@
+import { useState } from "react";
 import SpatialCardSlider, { type SpatialCardItem } from "@/components/showcase/SpatialCardSlider";
+import BookReaderModal from "@/components/reader/BookReaderModal";
+import { BOOKS_CATALOG, type BookData } from "@/data/booksData";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -74,13 +77,35 @@ const GalleryArchTrack = ({
   ariaLabel,
   className,
 }: GalleryArchTrackProps) => {
-  const sliderItems: SpatialCardItem[] = items.map((item) => ({
-    imageSrc: item.imageSrc,
-    imageAlt: item.imageAlt ?? item.title,
-    title: item.title,
-    description: item.date,
-    href: item.href,
-  }));
+  const [selectedBook, setSelectedBook] = useState<BookData | null>(null);
+  const [isReaderOpen, setIsReaderOpen] = useState(false);
+
+  const handleOpenBook = (book?: BookData | null) => {
+    if (book) {
+      setSelectedBook(book);
+    } else {
+      setSelectedBook(BOOKS_CATALOG[0]);
+    }
+    setIsReaderOpen(true);
+  };
+
+  const sliderItems: SpatialCardItem[] = items.map((item, idx) => {
+    // Find matching book data or fallback by index
+    const matchingBook =
+      BOOKS_CATALOG.find(
+        (b) => b.title.toLowerCase().trim() === item.title.toLowerCase().trim()
+      ) || BOOKS_CATALOG[idx % BOOKS_CATALOG.length];
+
+    return {
+      imageSrc: item.imageSrc,
+      imageAlt: item.imageAlt ?? item.title,
+      title: item.title,
+      description: item.date,
+      href: item.href,
+      bookData: matchingBook,
+      onRead: () => handleOpenBook(matchingBook),
+    };
+  });
 
   return (
     <section
@@ -117,6 +142,14 @@ const GalleryArchTrack = ({
           ariaLabel={title}
         />
       </div>
+
+      {/* Fullscreen Book Reader Modal */}
+      <BookReaderModal
+        isOpen={isReaderOpen}
+        onClose={() => setIsReaderOpen(false)}
+        book={selectedBook}
+        onSelectBook={(newBook) => setSelectedBook(newBook)}
+      />
     </section>
   );
 };
