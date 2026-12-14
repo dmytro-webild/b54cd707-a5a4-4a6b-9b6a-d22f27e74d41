@@ -131,7 +131,7 @@ const HeroArchWordmark = ({
             transition={{ duration: 1, ease: EXPO, delay: 0.1 }}
             className="mb-5 flex items-center gap-2.5 rounded-full border border-amber-500/40 bg-card/85 backdrop-blur-md px-4 py-1.5 shadow-lg shadow-black/5"
           >
-            <div className="flex size-5 items-center justify-center rounded-full bg-amber-500/20 text-amber-700">
+            <div className="flex size-5 items-center justify-center rounded-full bg-amber-500/20 text-amber-300">
               <Sparkles className="size-3.5 animate-pulse" />
             </div>
             <span className="text-[length:var(--text-small)] font-mono font-medium uppercase tracking-wider text-foreground">
@@ -176,7 +176,7 @@ const HeroArchWordmark = ({
             transition={{ duration: 1.2, ease: EXPO, delay: 0.45 }}
             className="hidden sm:flex absolute -left-4 lg:-left-12 top-1/4 z-20 items-center gap-3 rounded-2xl border border-amber-500/30 bg-card/90 backdrop-blur-md px-4 py-3 shadow-xl hover:scale-105 transition-transform"
           >
-            <div className="flex size-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-800 shadow-sm">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300 shadow-sm">
               <Library className="size-4" />
             </div>
             <div className="flex flex-col text-left">
@@ -237,7 +237,7 @@ const HeroArchWordmark = ({
             transition={{ duration: 1.2, ease: EXPO, delay: 0.55 }}
             className="hidden sm:flex absolute -right-4 lg:-right-12 bottom-1/4 z-20 items-center gap-3 rounded-2xl border border-amber-500/30 bg-card/90 backdrop-blur-md px-4 py-3 shadow-xl hover:scale-105 transition-transform"
           >
-            <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-800 shadow-sm">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 shadow-sm">
               <Zap className="size-4" />
             </div>
             <div className="flex flex-col text-left">
@@ -290,17 +290,17 @@ const HeroArchWordmark = ({
           className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 rounded-full border border-amber-500/25 bg-card/75 backdrop-blur-md px-6 py-3 shadow-lg"
         >
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
-            <ShieldCheck className="size-4 text-amber-700 shrink-0" />
+            <ShieldCheck className="size-4 text-amber-400 shrink-0" />
             <span>100% Edukative & Falas</span>
           </div>
           <div className="hidden sm:block h-3.5 w-px bg-foreground/20" />
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
-            <BookOpen className="size-4 text-amber-700 shrink-0" />
+            <BookOpen className="size-4 text-amber-400 shrink-0" />
             <span>Lexim Direkt në Shfletues</span>
           </div>
           <div className="hidden sm:block h-3.5 w-px bg-foreground/20" />
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
-            <CheckCircle2 className="size-4 text-amber-700 shrink-0" />
+            <CheckCircle2 className="size-4 text-amber-400 shrink-0" />
             <span>Asnjë Regjistrim i Nevojshëm</span>
           </div>
         </motion.div>

@@ -5,13 +5,14 @@ import FooterNewsletterReveal from "@/components/sections/footer/FooterNewslette
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-transparent text-foreground" data-button="pill" data-card="default" data-pattern="none">
-      {/* Sfondi i përgjithshëm i faqes - Fotografia e bibliotekës së bukur pa asnjë meze, shtresë apo mat */}
+      {/* Sfondi i përgjithshëm i faqes - Fotografia e re profesionale e bibliotekës me meze për kontrast të përsosur */}
       <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
         <img
-          src="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
-          alt="Sfondi i Bibliotekës së Bukur"
-          className="size-full object-cover"
+          src="photo://grand majestic library interior dark wood bookshelves warm glowing ambient light professional study room classic architecture"
+          alt="Sfondi i Bibliotekës së Bukur Profesionale"
+          className="size-full object-cover scale-105"
         />
+        <div className="absolute inset-0 bg-black/45 backdrop-brightness-90" />
       </div>
 
       <header data-webild-section="Header">

@@ -8,45 +8,45 @@
 }
 
 :root {
-  --primary-cta: #52322b;
-  --primary-cta-text: #fbeeec;
-  --secondary-cta: #ecc3bf;
-  --secondary-cta-text: #52322b;
-  --background-accent: #a8432d;
+  --primary-cta: #f59e0b;
+  --primary-cta-text: #0f172a;
+  --secondary-cta: rgba(255, 255, 255, 0.16);
+  --secondary-cta-text: #ffffff;
+  --background-accent: #fbbf24;
 
-  --background: #f3d2cf;
-  --foreground: #52322b;
-  --card: #f8e2df;
-  --card-foreground: var(--foreground);
+  --background: #0a0c10;
+  --foreground: #ffffff;
+  --card: rgba(15, 20, 32, 0.78);
+  --card-foreground: #ffffff;
   --popover: var(--card);
-  --popover-foreground: var(--foreground);
+  --popover-foreground: var(--card-foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #f8e2df;
-  --muted-foreground: #7a4f45;
-  --accent: var(--background-accent);
-  --accent-foreground: #ffffff;
-  --deep: #2e1c18;
-  --deep-foreground: #f6dcd8;
-  --destructive: #b3261e;
+  --muted: rgba(255, 255, 255, 0.12);
+  --muted-foreground: #e2e8f0;
+  --accent: #f59e0b;
+  --accent-foreground: #0f172a;
+  --deep: #06080d;
+  --deep-foreground: #ffffff;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #d9a9a4;
-  --input: #d9a9a4;
+  --border: rgba(255, 255, 255, 0.22);
+  --input: rgba(255, 255, 255, 0.2);
   --ring: var(--primary-cta);
-  --tint-1: #b47f78;
-  --tint-2: #cf9d97;
-  --tint-3: #e6bcb7;
-  --backdrop-shade: 120 50 62;
+  --tint-1: #fde68a;
+  --tint-2: #fcd34d;
+  --tint-3: #f59e0b;
+  --backdrop-shade: 0 0 0;
   --backdrop-glow: 255 255 255;
   --backdrop-light:
-    radial-gradient(ellipse 70% 60% at 50% 45%, rgb(var(--backdrop-glow) / 0.28) 0%, transparent 70%),
-    radial-gradient(ellipse 120% 110% at 50% 50%, transparent 55%, rgb(var(--backdrop-shade) / 0.22) 100%);
-  --backdrop-deep-shade: 255 255 255;
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgb(var(--backdrop-glow) / 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 110% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  --backdrop-deep-shade: 0 0 0;
   --backdrop-deep:
     radial-gradient(ellipse 70% 60% at 50% 45%, rgb(var(--backdrop-deep-shade) / 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 120% 110% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.35) 100%);
+    radial-gradient(ellipse 120% 110% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.75) 100%);
 
   --font-heading: "Playfair Display SC", "Didot", "Bodoni 72", Georgia, serif;
   --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -275,6 +275,8 @@
     background: var(--card);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   [data-card="hairline"] .kit-card {
