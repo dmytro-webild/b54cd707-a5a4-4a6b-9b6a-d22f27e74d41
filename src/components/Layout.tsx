@@ -8,8 +8,8 @@ export default function Layout() {
       {/* Sfondi i përgjithshëm i faqes - Fotografia e re profesionale e bibliotekës me meze për kontrast të përsosur */}
       <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
         <img
-          src="photo://grand majestic library interior dark wood bookshelves warm glowing ambient light professional study room classic architecture"
-          alt="Sfondi i Bibliotekës së Bukur Profesionale"
+          src="https://img.b2bpic.net/free-photo/interior-design-beautiful-castle_23-2151010427.jpg"
+          alt="Interior design beautiful castle"
           className="size-full object-cover scale-105"
         />
         <div className="absolute inset-0 bg-black/45 backdrop-brightness-90" />
