@@ -97,7 +97,7 @@ const HeroArchWordmark = ({
           initial={reduce ? false : { opacity: 0, scale: 0.95 }}
           animate={show({ opacity: 1, scale: 1 })}
           transition={{ duration: 2.2, ease: EXPO, delay: 0.2 }}
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*2.4)] leading-none text-accent/15 [font-family:var(--font-accent)] uppercase select-none tracking-widest"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*2.4)] leading-none text-accent/15 [font-family:var(--font-script)] uppercase select-none tracking-widest"
         >
           {ghostWord}
         </motion.p>
@@ -141,7 +141,7 @@ const HeroArchWordmark = ({
         )}
 
         {/* Main Heading in Playfair Display SC */}
-        <h1 className="flex flex-col items-center justify-center text-center text-[length:clamp(2.75rem,7.5vw,6.5rem)] leading-[0.92] tracking-[-0.01em] [font-family:var(--font-heading)] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)]">
+        <h1 className="flex flex-col items-center justify-center text-center text-[length:clamp(2.75rem,7.5vw,6.5rem)] leading-[1.12] tracking-[-0.01em] [font-family:var(--font-heading)] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)]">
           <div className="sr-only">{rawTitle}</div>
           <div aria-hidden="true" className="-mb-[0.12em] -mt-[0.14em] overflow-hidden pb-[0.12em] pt-[0.14em]">
             <motion.div
@@ -183,7 +183,7 @@ const HeroArchWordmark = ({
               <span className="text-[10px] font-mono uppercase tracking-wider text-foreground/70 font-semibold">
                 Katalogu Digjital
               </span>
-              <span className="text-xs font-bold text-foreground">1,200+ Libra Falas</span>
+              <span className="text-xs font-bold text-foreground">Shqip & të Huaja</span>
             </div>
           </motion.div>
 
@@ -221,11 +221,11 @@ const HeroArchWordmark = ({
             <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent" />
 
             <a
-              href={primaryButton?.href ?? "#gallery"}
-              className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-xs font-mono font-medium shadow-xl hover:bg-primary/95 transition-all duration-300 hover:scale-105 group/cta"
+              href="#contact-arch-window"
+              className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 whitespace-nowrap rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-xs font-mono font-medium [text-shadow:none] shadow-xl hover:bg-primary/95 transition-all duration-300 hover:scale-105 group/cta"
             >
               <BookOpen className="size-4" />
-              <span>Hap Bibliotekën</span>
+              <p>Kërko një libër</p>
               <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-1" />
             </a>
           </motion.div>
@@ -242,9 +242,9 @@ const HeroArchWordmark = ({
             </div>
             <div className="flex flex-col text-left">
               <span className="text-[10px] font-mono uppercase tracking-wider text-foreground/70 font-semibold">
-                Lexim i Menjëhershëm
+                Për Fëmijë & Adoleshentë
               </span>
-              <span className="text-xs font-bold text-foreground">Pa Abonim 24/7</span>
+              <span className="text-xs font-bold text-foreground">Pa Abonim</span>
             </div>
           </motion.div>
         </div>
@@ -291,17 +291,17 @@ const HeroArchWordmark = ({
         >
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
             <ShieldCheck className="size-4 text-amber-400 shrink-0" />
-            <span>100% Edukative & Falas</span>
+            <p>Falas për Këdo</p>
           </div>
           <div className="hidden sm:block h-3.5 w-px bg-foreground/20" />
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
             <BookOpen className="size-4 text-amber-400 shrink-0" />
-            <span>Lexim Direkt në Shfletues</span>
+            <p>Të Gjitha Zhanret</p>
           </div>
           <div className="hidden sm:block h-3.5 w-px bg-foreground/20" />
           <div className="flex items-center gap-2 text-xs font-mono text-foreground font-medium">
             <CheckCircle2 className="size-4 text-amber-400 shrink-0" />
-            <span>Asnjë Regjistrim i Nevojshëm</span>
+            <p>Për Nxënës dhe Lexues</p>
           </div>
         </motion.div>
       </div>

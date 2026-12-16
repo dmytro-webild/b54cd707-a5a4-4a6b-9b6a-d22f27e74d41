@@ -33,7 +33,7 @@ function LetterTitle({ title }: { title: string }) {
   let index = 0;
 
   return (
-    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap gap-x-[0.35em] text-left text-[length:min(var(--text-h1),11vw)] leading-[1] uppercase tracking-[0.05em] font-serif">
+    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap gap-y-[0.2em] gap-x-[0.35em] text-left text-[length:min(var(--text-h1),11vw)] leading-[1.15] uppercase tracking-[0.05em] font-serif">
       <div className="sr-only">{title}</div>
       {words.map((word, wi) => (
         <div key={wi} aria-hidden="true" className="flex max-w-full flex-wrap">
@@ -95,7 +95,7 @@ const FaqBlurAccordion = ({
           </motion.div>
 
           {description && (
-            <motion.p {...fade(0.1)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]">
+            <motion.p {...fade(0.1)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[1.3] text-accent [font-family:var(--font-accent)]">
               {description}
             </motion.p>
           )}
@@ -125,7 +125,7 @@ const FaqBlurAccordion = ({
                     onClick={() => setOpen(isOpen ? null : index)}
                     className="grid w-full cursor-pointer grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-[var(--gap)] py-[clamp(1.125rem,1.6vw,1.375rem)] text-left hover:text-accent transition-colors"
                   >
-                    <p aria-hidden="true" className="text-[length:var(--text-label)] leading-none tabular-nums text-foreground/50 font-mono">
+                    <p aria-hidden="true" className="text-[length:var(--text-label)] leading-none tabular-nums text-foreground/90 font-mono">
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <p className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.35] [overflow-wrap:anywhere]">

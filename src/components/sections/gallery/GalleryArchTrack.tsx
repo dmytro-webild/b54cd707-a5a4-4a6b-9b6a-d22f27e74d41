@@ -1,10 +1,9 @@
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import BookReaderModal from "@/components/reader/BookReaderModal";
-import { BOOKS_CATALOG, type BookData } from "@/data/booksData";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import SpatialCardSlider from "@/components/showcase/SpatialCardSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -82,7 +81,7 @@ function LetterTitle({ title }: { title: string }) {
   let index = 0;
 
   return (
-    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap justify-center gap-x-[0.3em] text-center text-[length:min(var(--text-h1),10vw)] leading-[1] uppercase tracking-[0.05em] font-serif">
+    <h2 ref={ref} className="mt-[clamp(0.875rem,1.1vw,1.25rem)] flex flex-wrap gap-y-[0.2em] justify-center gap-x-[0.3em] text-center text-[length:min(var(--text-h1),10vw)] leading-[1.15] uppercase tracking-[0.05em] font-serif">
       <div className="sr-only">{title}</div>
       {words.map((word, wi) => (
         <div key={wi} aria-hidden="true" className="flex max-w-full flex-wrap justify-center">
@@ -118,18 +117,6 @@ const GalleryArchTrack = ({
 }: GalleryArchTrackProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const [selectedBook, setSelectedBook] = useState<BookData | null>(null);
-  const [isReaderOpen, setIsReaderOpen] = useState(false);
-
-  const handleOpenBook = (book?: BookData | null) => {
-    if (book) {
-      setSelectedBook(book);
-    } else {
-      setSelectedBook(BOOKS_CATALOG[0]);
-    }
-    setIsReaderOpen(true);
-  };
-
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0 },
     whileInView: { opacity: 1 },
@@ -164,7 +151,7 @@ const GalleryArchTrack = ({
         {label && (
           <motion.p
             {...fade(0.1)}
-            className="text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]"
+            className="text-[length:var(--text-script)] leading-[1.3] text-accent [font-family:var(--font-accent)]"
           >
             {label.replace(/^\(\s*|\s*\)$/g, "")}
           </motion.p>
@@ -173,76 +160,12 @@ const GalleryArchTrack = ({
         <LetterTitle title={title} />
       </div>
 
-      {/* Book Cards Grid in Capsule / Lustre styling */}
-      <div className="relative z-10 mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] grid w-[var(--container)] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, idx) => {
-          const matchingBook =
-            BOOKS_CATALOG.find(
-              (b) => b.title.toLowerCase().trim() === item.title.toLowerCase().trim()
-            ) || BOOKS_CATALOG[idx % BOOKS_CATALOG.length];
-
-          return (
-            <motion.div
-              key={idx}
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: EASE, delay: idx * 0.08 }}
-              className="kit-card group relative flex flex-col overflow-hidden border border-border/40 p-5 shadow-lg transition-transform duration-500 hover:-translate-y-1"
-            >
-              <div
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted cursor-pointer"
-                onClick={() => handleOpenBook(matchingBook)}
-              >
-                <img
-                  src={item.imageSrc}
-                  alt={item.imageAlt || item.title}
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full bg-background/85 backdrop-blur-md px-3 py-1 text-[length:var(--text-small)] font-mono text-foreground border border-border/30">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="absolute right-3 top-3 rounded-full bg-accent text-accent-foreground px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider shadow-sm">
-                  Falas
-                </span>
-              </div>
-
-              <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
-                <div>
-                  <h3
-                    className="font-serif text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground group-hover:text-primary transition-colors cursor-pointer"
-                    onClick={() => handleOpenBook(matchingBook)}
-                  >
-                    {item.title}
-                  </h3>
-                  {item.date && (
-                    <p className="mt-1 text-[length:var(--text-small)] text-foreground/60">
-                      {item.date}
-                    </p>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleOpenBook(matchingBook)}
-                  className="btn-primary mt-2 w-full justify-between"
-                >
-                  <p className="btn-label">Lexo Librin Falas</p>
-                </button>
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
-
-      {/* Fullscreen Book Reader Modal */}
-      <BookReaderModal
-        isOpen={isReaderOpen}
-        onClose={() => setIsReaderOpen(false)}
-        book={selectedBook}
-        onSelectBook={(newBook) => setSelectedBook(newBook)}
-      />
+      <motion.div {...fade(0.2)} className="relative z-10 mt-[clamp(2.5rem,5vw,4.5rem)]">
+        <SpatialCardSlider
+          items={items.map((item) => ({ title: item.title, description: item.date, imageSrc: item.imageSrc, imageAlt: item.imageAlt, href: item.href }))}
+          autoplay={5}
+        />
+      </motion.div>
     </section>
   );
 };

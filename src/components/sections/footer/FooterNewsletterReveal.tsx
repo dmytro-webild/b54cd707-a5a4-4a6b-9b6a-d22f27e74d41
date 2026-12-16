@@ -36,9 +36,10 @@ const FooterNewsletterReveal = ({
   brand = "Biblioteka Abdyl Bajraktari",
   socials = [],
   message = "Keni pyetje apo sugjerime për librat tanë digjitalë?",
-  email = "biblioteka@abdylbajraktari.edu.al",
+  email = "",
   newsletterTitle = "Njoftohuni për librat e rinj",
-  newsletterDescription = "Pranoni njoftime dritare për titujt më të rinj falas që shtohen në bibliotekën tonë.",
+  messageMuted,
+  newsletterDescription = "Merrni njoftime me email për titujt e rinj që shtohen në bibliotekën tonë.",
   submitText = "Njoftohu",
   links = [],
   copyright = "© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara.",
@@ -71,7 +72,7 @@ const FooterNewsletterReveal = ({
           {/* Newsletter / Contact Left Column */}
           <div className="flex flex-col lg:col-span-4">
             {newsletterTitle && (
-              <p className="font-script text-[length:var(--text-script)] leading-[0.9] text-accent">
+              <p className="[font-family:var(--font-accent)] text-[length:var(--text-script)] leading-[1.3] text-accent">
                 {newsletterTitle}
               </p>
             )}
@@ -177,7 +178,7 @@ const FooterNewsletterReveal = ({
             whileInView="shown"
             viewport={{ once: true, margin: "" }}
             style={{ fontSize: `calc(100cqw / ${fit})` }}
-            className="relative flex justify-center whitespace-nowrap font-serif leading-[0.92] uppercase"
+            className="relative flex justify-center whitespace-nowrap font-serif leading-[1.12] uppercase"
           >
             <p className="sr-only">{brand}</p>
             {words.map((word, i) => (
@@ -192,7 +193,8 @@ const FooterNewsletterReveal = ({
 
         {/* Copyright */}
         <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-col gap-[0.75rem] sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[length:var(--text-small)] font-light text-foreground/60">{copyright}</p>
+          <p className="text-[length:var(--text-small)] font-light text-foreground/80">{copyright}</p>
+          {messageMuted && <p className="text-[length:var(--text-small)] font-light text-foreground/80">{messageMuted}</p>}
         </div>
       </div>
     </section>

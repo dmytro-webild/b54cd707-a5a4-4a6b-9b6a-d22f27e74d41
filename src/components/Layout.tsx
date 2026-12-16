@@ -5,14 +5,12 @@ import FooterNewsletterReveal from "@/components/sections/footer/FooterNewslette
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-transparent text-foreground" data-button="pill" data-card="default" data-pattern="none">
-      {/* Sfondi i përgjithshëm i faqes - Fotografia e re profesionale e bibliotekës me meze për kontrast të përsosur */}
       <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
         <img
-          src="https://img.b2bpic.net/free-photo/interior-design-beautiful-castle_23-2151010427.jpg"
-          alt="Interior design beautiful castle"
-          className="size-full object-cover scale-105"
+          src="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg"
+          alt="Biblioteka e madhe me rafte druri dhe dritë natyrale"
+          className="size-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/45 backdrop-brightness-90" />
       </div>
 
       <header data-webild-section="Header">
@@ -41,17 +39,9 @@ export default function Layout() {
               href: "#contact-arch-window"
             }
           ]}
-          contactLabel="info@abdylbajraktari.edu.al"
-          contactHref="mailto:info@abdylbajraktari.edu.al"
+          contactLabel="Na Kontaktoni"
+          contactHref="#contact-arch-window"
           socials={[
-            {
-              label: "Facebook",
-              href: "#"
-            },
-            {
-              label: "Instagram",
-              href: "#"
-            },
             {
               label: "Kodi QR",
               href: "#qr-code"
@@ -67,25 +57,12 @@ export default function Layout() {
         <FooterNewsletterReveal
           brand="Biblioteka Abdyl Bajraktari"
           logoSrc="https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797204581338-7eoh7odq.jpg"
-          socials={[
-            {
-              text: "FB",
-              href: "#"
-            },
-            {
-              text: "IG",
-              href: "#"
-            },
-            {
-              text: "YT",
-              href: "#"
-            }
-          ]}
-          message="Keni pyetje apo sugjerime për librat tanë digjitalë?"
-          messageMuted="Na shkruani për çdo kërkesë apo rekomandim titulli të ri."
-          email="biblioteka@abdylbajraktari.edu.al"
+          socials={[]}
+          message=""
+          messageMuted="Shkolla 9-vjeçare Abdyl Bajraktari, Koplik"
+          email=""
           newsletterTitle="Njoftohuni për librat e rinj"
-          newsletterDescription="Pranoni njoftime dritare për titujt më të rinj falas që shtohen në bibliotekën tonë."
+          newsletterDescription="Merrni njoftime me email për titujt e rinj që shtohen në bibliotekën tonë."
           submitText="Njoftohu"
           links={[
             {

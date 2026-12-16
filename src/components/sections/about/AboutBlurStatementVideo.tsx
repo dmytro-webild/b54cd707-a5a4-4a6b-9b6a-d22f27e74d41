@@ -23,8 +23,8 @@ type AboutBlurStatementVideoProps = {
 const AboutBlurStatementVideo = ({
   title = "Biblioteka Digjitale Abdyl Bajraktari ofron akses të plotë dhe të lirë në çdo libër — pa asnjë kusht apo abonim.",
   curveText,
-  curveLabel = "Qasje e Lirë në Librari",
-  imageSrc = "https://storage.googleapis.com/webild/users/user_3NR8KsG4i0c21TU53TWGD4EuYYQ/uploaded-1797205301608-1kiinjgr.jpg",
+  curveLabel = "Qasje e Lirë në Bibliotekë",
+  imageSrc,
   imageAlt = "Bibliotekë e madhe me rafte druri",
   videoSrc,
   playLabel = "Luaj videon",
@@ -61,7 +61,7 @@ const AboutBlurStatementVideo = ({
       className={cn("relative overflow-hidden py-[var(--section-space)] text-foreground bg-transparent", className)}
     >
       {/* Background script accent */}
-      <p aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*1.9)] leading-none text-accent/10 [font-family:var(--font-accent)] select-none">
+      <p aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*1.9)] leading-none text-accent/10 [font-family:var(--font-script)] select-none">
         {scriptText}
       </p>
 
@@ -83,12 +83,13 @@ const AboutBlurStatementVideo = ({
 
         {/* Big Typography Stack */}
         <div ref={stackRef} className="relative z-10 mb-12">
-          <h2 className="text-[length:min(7vw,4rem)] font-serif leading-[1.05] tracking-[var(--heading-tracking)] text-foreground max-w-[32ch]">
+          <h2 className="text-[length:min(7vw,4rem)] font-serif leading-[1.15] tracking-[var(--heading-tracking)] text-foreground max-w-[32ch]">
             {title}
           </h2>
         </div>
 
         {/* Central Media Frame (Photo / Video in Capsule / Rounded Frame) */}
+        {(imageSrc || videoSrc) && (
         <div className="relative z-10 mx-auto aspect-[16/9] max-w-[56rem] overflow-hidden rounded-[var(--radius-card)] border border-border/40 shadow-2xl bg-card">
           {videoSrc ? (
             <div className="relative size-full cursor-pointer" onClick={toggle}>
@@ -128,6 +129,7 @@ const AboutBlurStatementVideo = ({
             </motion.div>
           )}
         </div>
+        )}
       </div>
     </section>
   );

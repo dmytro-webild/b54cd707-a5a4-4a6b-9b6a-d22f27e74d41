@@ -93,7 +93,7 @@ const ContactArchWindow = ({
 
           <motion.h2
             {...fade(0.05)}
-            className="mt-[clamp(0.875rem,1.1vw,1.25rem)] text-balance text-[length:min(var(--text-h1),8vw)] uppercase leading-[0.95] tracking-[0.03em] font-serif text-foreground"
+            className="mt-[clamp(0.875rem,1.1vw,1.25rem)] text-balance text-[length:min(var(--text-h1),8vw)] uppercase leading-[1.12] tracking-[0.03em] font-serif text-foreground"
           >
             {title}
           </motion.h2>
@@ -132,18 +132,18 @@ const ContactArchWindow = ({
               {form.honeypot}
 
               <label htmlFor={`${uid}-name`} className="flex min-w-0 flex-col gap-1">
-                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/50">{labels.name}</p>
+                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/85">{labels.name}</p>
                 <input id={`${uid}-name`} required name="name" autoComplete="name" className={fieldStyle} />
               </label>
 
               <label htmlFor={`${uid}-email`} className="flex min-w-0 flex-col gap-1">
-                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/50">{labels.email}</p>
+                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/85">{labels.email}</p>
                 <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" className={fieldStyle} />
               </label>
 
               {projectTypes.length > 0 && (
                 <label htmlFor={`${uid}-projectType`} className="flex min-w-0 flex-col gap-1">
-                  <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/50">{labels.projectType}</p>
+                  <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/85">{labels.projectType}</p>
                   <select id={`${uid}-projectType`} name="projectType" defaultValue={projectTypes[0]} className={cn(fieldStyle, "cursor-pointer appearance-none")}>
                     {projectTypes.map((type) => (
                       <option key={type} value={type} className="bg-card text-card-foreground">
@@ -155,7 +155,7 @@ const ContactArchWindow = ({
               )}
 
               <label htmlFor={`${uid}-message`} className="flex min-w-0 flex-col gap-1">
-                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/50">{labels.message}</p>
+                <p className="text-[length:var(--text-small)] font-mono uppercase text-foreground/85">{labels.message}</p>
                 <textarea id={`${uid}-message`} required name="message" rows={3} className={cn(fieldStyle, "resize-none")} />
               </label>
 
