@@ -75,10 +75,6 @@ export default function Layout() {
             {
               text: "Kontakti",
               href: "#contact-arch-window"
-            },
-            {
-              text: "Biblioteka 3D",
-              href: "https://biblioteka-3ddd.netlify.app/"
             }
           ]}
           copyright="© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara."

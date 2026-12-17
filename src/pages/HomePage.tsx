@@ -145,10 +145,6 @@ export default function HomePage() {
               description: "Jo, biblioteka digjitale është falas për të gjithë nxënësit dhe lexuesit."
             },
             {
-              title: "Ku ndodhet Biblioteka 3D?",
-              description: "Lidhja për Bibliotekën 3D ndodhet në pjesën fundore (footer) të faqes."
-            },
-            {
               title: "A hapet faqja nga çdo pajisje?",
               description: "Po, faqja hapet në telefon, tabletë dhe kompjuter."
             },
