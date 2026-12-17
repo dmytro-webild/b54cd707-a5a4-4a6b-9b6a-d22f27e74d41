@@ -82,6 +82,10 @@ export default function Layout() {
               href: "#contact-arch-window"
             },
             {
+              text: "Biblioteka 3D",
+              href: "https://biblioteka-3ddd.netlify.app/"
+            },
+            {
               text: "Kodi QR",
               href: "#qr-code"
             }
