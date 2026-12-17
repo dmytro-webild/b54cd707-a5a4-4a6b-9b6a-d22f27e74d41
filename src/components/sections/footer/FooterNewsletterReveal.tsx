@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { ExternalLink } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 import QrCodeCard from "@/components/ui/QrCodeCard";
@@ -146,8 +147,17 @@ const FooterNewsletterReveal = ({
           </div>
 
           {/* QR Code Right Column */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
-            <QrCodeCard className="w-full max-w-sm" />
+          <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-3">
+            <QrCodeCard url="https://biblioteka-3ddd.netlify.app/" className="w-full max-w-sm" />
+            <a
+              href="https://biblioteka-3ddd.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-card/80 px-4 py-2 text-[length:var(--text-small)] font-mono text-amber-300 hover:text-amber-200 hover:border-amber-500/60 hover:bg-card transition-all duration-300 shadow-md backdrop-blur-sm"
+            >
+              <ExternalLink className="size-4 text-amber-400" />
+              <span>https://biblioteka-3ddd.netlify.app/</span>
+            </a>
           </div>
         </div>
 

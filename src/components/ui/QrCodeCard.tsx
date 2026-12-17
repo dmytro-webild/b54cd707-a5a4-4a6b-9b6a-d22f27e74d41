@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from "react";
-import { QrCode, Copy, Check, Download, Smartphone } from "lucide-react";
+import { Copy, Check, Download, Smartphone, ExternalLink } from "lucide-react";
 import { generateQRCodeMatrix } from "@/utils/qrCode";
 
 interface QrCodeCardProps {
@@ -10,7 +10,7 @@ interface QrCodeCardProps {
 }
 
 export default function QrCodeCard({
-  url,
+  url = "https://biblioteka-3ddd.netlify.app/",
   title = "Kodi QR i Prezantimit",
   subtitle = "Skanoni me telefonin tuaj për t'u lidhur drejtpërdrejt me këtë faqe prezantimi",
   className = "",
@@ -27,18 +27,17 @@ export default function QrCodeCard({
   const currentUrl = useMemo(() => {
     if (url) return url;
     if (mounted && typeof window !== "undefined" && window.location) {
-      // Clean URL without hash fragment for clean QR scanning
       const cleanUrl = window.location.origin + window.location.pathname;
       return cleanUrl;
     }
-    return "https://abdylbajraktari.edu.al";
+    return "https://biblioteka-3ddd.netlify.app/";
   }, [url, mounted]);
 
   const qrMatrix = useMemo(() => {
     try {
       return generateQRCodeMatrix(currentUrl);
     } catch {
-      return generateQRCodeMatrix("https://abdylbajraktari.edu.al");
+      return generateQRCodeMatrix("https://biblioteka-3ddd.netlify.app/");
     }
   }, [currentUrl]);
 
@@ -141,11 +140,17 @@ export default function QrCodeCard({
           </svg>
         </div>
 
-        {/* Display URL pill */}
-        <div className="mt-5 flex items-center gap-2.5 max-w-full overflow-hidden rounded-full border border-border/40 bg-card/80 backdrop-blur-sm px-4 py-1.5 text-[length:var(--text-small)] text-foreground/80 font-mono tracking-wide shadow-xs">
-          <QrCode className="size-3.5 shrink-0 text-amber-400" />
-          <span className="truncate max-w-[220px] sm:max-w-[300px]">{currentUrl}</span>
-        </div>
+        {/* Display URL pill - Clickable link */}
+        <a
+          href={currentUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Hap lidhjen në skedë të re"
+          className="mt-5 flex items-center gap-2.5 max-w-full overflow-hidden rounded-full border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/25 backdrop-blur-sm px-4 py-2 text-[length:var(--text-small)] text-amber-300 font-mono tracking-wide shadow-xs transition-all duration-300 group cursor-pointer"
+        >
+          <ExternalLink className="size-3.5 shrink-0 text-amber-400 group-hover:scale-110 transition-transform" />
+          <span className="truncate max-w-[220px] sm:max-w-[300px] underline decoration-amber-400/50 underline-offset-2">{currentUrl}</span>
+        </a>
 
         {/* Buttons */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 w-full max-w-xs">
