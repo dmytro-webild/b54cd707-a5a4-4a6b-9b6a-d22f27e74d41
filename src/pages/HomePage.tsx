@@ -50,11 +50,11 @@ export default function HomePage() {
               imageAlt: "Kënd i ngrohtë leximi"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/stack-various-books-table_1252-701.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/stack-various-books-table_1252-701.jpg?_wi=1",
               imageAlt: "Libra të ndryshëm mbi tavolinë"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/pile-old-books-with-vintage-style_23-2147852289.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/pile-old-books-with-vintage-style_23-2147852289.jpg?_wi=1",
               imageAlt: "Libra të vjetër"
             }
           ]}
@@ -94,7 +94,7 @@ export default function HomePage() {
             {
               title: "Shkencë & Digjital",
               date: "Falas • Pa abonim",
-              imageSrc: "https://img.b2bpic.net/free-photo/stack-various-books-table_1252-701.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/stack-various-books-table_1252-701.jpg?_wi=2",
               imageAlt: "Libra të ndryshëm mbi tavolinë",
               href: "#contact-arch-window"
             },
@@ -115,7 +115,7 @@ export default function HomePage() {
             {
               title: "Biografi & Histori",
               date: "Falas • Pa abonim",
-              imageSrc: "https://img.b2bpic.net/free-photo/pile-old-books-with-vintage-style_23-2147852289.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/pile-old-books-with-vintage-style_23-2147852289.jpg?_wi=2",
               imageAlt: "Libra të vjetër",
               href: "#contact-arch-window"
             }
