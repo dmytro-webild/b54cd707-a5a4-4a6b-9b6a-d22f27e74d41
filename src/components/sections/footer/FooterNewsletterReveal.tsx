@@ -4,7 +4,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
-import QrCodeCard from "@/components/ui/QrCodeCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -70,7 +69,7 @@ const FooterNewsletterReveal = ({
       <div className="mx-auto w-[var(--container)]">
         <div className="grid grid-cols-1 gap-[clamp(2.5rem,4vw,3.5rem)] lg:grid-cols-12 lg:items-start">
           {/* Newsletter / Contact Left Column */}
-          <div className="flex flex-col lg:col-span-4">
+          <div className="flex flex-col lg:col-span-6">
             {newsletterTitle && (
               <p className="[font-family:var(--font-accent)] text-[length:var(--text-script)] leading-[1.3] text-accent">
                 {newsletterTitle}
@@ -103,8 +102,8 @@ const FooterNewsletterReveal = ({
             </form>
           </div>
 
-          {/* Links & Socials Middle Column */}
-          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3 lg:col-span-4">
+          {/* Links & Socials Right Column */}
+          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3 lg:col-span-6 lg:justify-items-end">
             {links.length > 0 && (
               <div className="flex min-w-0 flex-col gap-[0.75rem]">
                 <p className="kit-label text-foreground/50">Lidhjet</p>
@@ -143,15 +142,6 @@ const FooterNewsletterReveal = ({
                 </a>
               </div>
             )}
-          </div>
-
-          {/* Link & QR Code Right Column */}
-          <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center">
-            <QrCodeCard
-              url="https://biblioteka-3ddd.netlify.app/"
-              title="Biblioteka Digjitale 3D"
-              subtitle="Skanoni me telefon për ta hapur menjëherë"
-            />
           </div>
         </div>
 
