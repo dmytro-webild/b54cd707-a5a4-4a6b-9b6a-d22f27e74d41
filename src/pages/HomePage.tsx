@@ -145,8 +145,8 @@ export default function HomePage() {
               description: "Jo, biblioteka digjitale është falas për të gjithë nxënësit dhe lexuesit."
             },
             {
-              title: "Ku ndodhet kodi QR?",
-              description: "Kodi QR është në fund të faqes. Skanojeni me telefon për ta hapur faqen menjëherë."
+              title: "Ku ndodhet Biblioteka 3D?",
+              description: "Lidhja për Bibliotekën 3D ndodhet në pjesën fundore (footer) të faqes."
             },
             {
               title: "A hapet faqja nga çdo pajisje?",

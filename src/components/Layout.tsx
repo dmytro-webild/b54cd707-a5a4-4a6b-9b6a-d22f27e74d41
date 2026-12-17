@@ -41,12 +41,7 @@ export default function Layout() {
           ]}
           contactLabel="Na Kontaktoni"
           contactHref="#contact-arch-window"
-          socials={[
-            {
-              label: "Kodi QR",
-              href: "#qr-code"
-            }
-          ]}
+          socials={[]}
           introDelay={1.2}
         />
       </header>
@@ -84,10 +79,6 @@ export default function Layout() {
             {
               text: "Biblioteka 3D",
               href: "https://biblioteka-3ddd.netlify.app/"
-            },
-            {
-              text: "Kodi QR",
-              href: "#qr-code"
             }
           ]}
           copyright="© 2026 Biblioteka Digjitale Abdyl Bajraktari. Të gjitha të drejtat e rezervuara."
