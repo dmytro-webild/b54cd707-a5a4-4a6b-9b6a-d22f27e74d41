@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
+import QrCodeCard from "@/components/ui/QrCodeCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -103,45 +104,48 @@ const FooterNewsletterReveal = ({
           </div>
 
           {/* Links & Socials Right Column */}
-          <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3 lg:col-span-6 lg:justify-items-end">
-            {links.length > 0 && (
-              <div className="flex min-w-0 flex-col gap-[0.75rem]">
-                <p className="kit-label text-foreground/50">Lidhjet</p>
-                <ul className="flex flex-col gap-[0.5rem]">
-                  {links.map((link, j) => (
-                    <li key={`${j}-${link.text}`}>
-                      <a href={link.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
-                        {link.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          <div className="flex flex-col items-start gap-8 lg:col-span-6 lg:items-end">
+            <QrCodeCard />
+            <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2rem] sm:grid-cols-3 w-full lg:justify-items-end">
+              {links.length > 0 && (
+                <div className="flex min-w-0 flex-col gap-[0.75rem]">
+                  <p className="kit-label text-foreground/50">Lidhjet</p>
+                  <ul className="flex flex-col gap-[0.5rem]">
+                    {links.map((link, j) => (
+                      <li key={`${j}-${link.text}`}>
+                        <a href={link.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
+                          {link.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {socials.length > 0 && (
-              <div className="flex min-w-0 flex-col gap-[0.75rem]">
-                <p className="kit-label text-foreground/50">Rrjetet Sociale</p>
-                <ul className="flex flex-col gap-[0.5rem]">
-                  {socials.map((soc, j) => (
-                    <li key={`${j}-${soc.text}`}>
-                      <a href={soc.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
-                        {soc.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {socials.length > 0 && (
+                <div className="flex min-w-0 flex-col gap-[0.75rem]">
+                  <p className="kit-label text-foreground/50">Rrjetet Sociale</p>
+                  <ul className="flex flex-col gap-[0.5rem]">
+                    {socials.map((soc, j) => (
+                      <li key={`${j}-${soc.text}`}>
+                        <a href={soc.href} className="text-[length:var(--text-body)] font-light leading-[1.4] text-foreground transition-opacity duration-500 hover:opacity-60">
+                          {soc.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {email && (
-              <div className="flex min-w-0 flex-col gap-[0.75rem] col-span-2 sm:col-span-1">
-                <p className="kit-label text-foreground/50">Email</p>
-                <a href={`mailto:${email}`} className="text-[length:var(--text-small)] font-light leading-[1.4] text-foreground [overflow-wrap:anywhere] hover:opacity-60">
-                  {email}
-                </a>
-              </div>
-            )}
+              {email && (
+                <div className="flex min-w-0 flex-col gap-[0.75rem] col-span-2 sm:col-span-1">
+                  <p className="kit-label text-foreground/50">Email</p>
+                  <a href={`mailto:${email}`} className="text-[length:var(--text-small)] font-light leading-[1.4] text-foreground [overflow-wrap:anywhere] hover:opacity-60">
+                    {email}
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
